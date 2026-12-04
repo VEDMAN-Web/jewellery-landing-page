@@ -1,0 +1,89 @@
+# Build report: jewellery landing page
+
+Branch: `build/landing-page` (built from `plan/landing-page`; `design/` and `BUILD_PLAN.md` untouched).
+
+## What was built
+
+- Approved design ported section by section: header, hero, portfolio carousel (5 sites, swipe, autoplay), packages, problem, how it works, why us, FAQ, blog teaser, final CTA, floating WhatsApp/call bar, footer.
+- Lead form (`LeadForm`): client-side checks, honeypot `company_website`, UTM/fbclid/_fbp/_fbc capture, WhatsApp fallback on error, Lead pixel event with `eventID`.
+- `POST /api/leads`: validation, honeypot, in-memory rate limit (5 per IP per 10 min), `503` without `MONGODB_URI`, returns `{ok, eventId}`.
+- Admin: `/admin/leads` and `/admin/leads.csv` behind Basic Auth in `src/proxy.ts` (constant-time compare, fails closed with `503` when env vars are missing, `noindex`, `no-store`). CSV guards against formula injection.
+- Meta Pixel: PageView, Lead (with eventID), Contact (WhatsApp/call links), ViewContent (packages section), noscript tag; `sendCapiLead()` stub in `src/lib/capi.ts`, not called.
+- SEO: metadata per page, canonical, OG/Twitter images (`next/og`), `robots.txt`, `sitemap.xml`, JSON-LD (ProfessionalService, Service/Offer, FAQPage, BreadcrumbList, BlogPosting), one `h1` per page, `/blog` plus 3 posts (813, 739, 899 words), `/privacy`, manifest and icon.
+- Deploy readiness: `output: "standalone"`, `.env.example`, README (local, env, DigitalOcean App Platform, Droplet + PM2 + Nginx).
+
+## File tree (top 2 levels)
+
+```
+.
+├── BUILD_PLAN.md
+├── README.md
+├── REPORT.md
+├── REVIEW.md
+├── design/            (untouched)
+├── public/            portfolio/, site.webmanifest
+├── qa/                desktop-1440x900.jpg, mobile-390x844.jpg
+├── src/
+│   ├── app/           pages, api, admin, blog, robots, sitemap, OG images
+│   ├── assets/        font used by OG image
+│   ├── components/    sections and client islands
+│   ├── content/       blog posts
+│   ├── lib/           validation, rate limit, mongo, pixel, seo, jsonld, tests
+│   └── proxy.ts       admin Basic Auth
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
+
+## Build output
+
+`npm run build` (Next.js 16.5.0, Turbopack) succeeds; `tsc --noEmit` clean. Next 16 no longer prints per-route sizes, so sizes below were measured from the built chunks.
+
+| Route | Type |
+| --- | --- |
+| `/` | static |
+| `/blog` | static |
+| `/blog/[slug]` (3 posts) | SSG |
+| `/privacy` | static |
+| `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/twitter-image`, `/icon.svg` | static |
+| `/api/leads`, `/admin/leads`, `/admin/leads.csv` | dynamic |
+| Proxy (admin auth) | middleware |
+
+First-load JS (gzip): home 151.6 KB. An empty Next 16 page is 136.6 KB on its own, so the framework baseline alone exceeds the 120 KB budget (see open questions).
+
+## Test results
+
+- Unit tests (`npm test`): 10/10 pass (validation, phone normalising, rate limiter).
+- curl against `npm start`: valid lead returns 503 without MongoDB (as specified); invalid input returns 400; honeypot is accepted silently without storing; 6th request from one IP returns 429; `/admin/leads` and `/admin/leads.csv` return 401 without credentials, 200 with them (admin creds were throwaway, in process env only), with `X-Robots-Tag: noindex`.
+- Playwright (local Chrome): form submit states, WhatsApp fallback on error, carousel, floating CTA, no console errors on desktop and mobile.
+- SEO checks: robots and sitemap correct, JSON-LD parses on every page, exactly one `h1` per page, every `img` has alt text, og:image and twitter:image on all pages.
+- Lighthouse mobile (home, simulated throttling): Accessibility 100, Best Practices 100, SEO 100, Performance 86-87, CLS 0. Observed LCP about 0.8-1.2 s; simulated LCP about 3.8 s; TBT 140-340 ms.
+- Not tested: a real MongoDB insert (no database available here).
+
+## Screenshots
+
+- `qa/desktop-1440x900.jpg`
+- `qa/mobile-390x844.jpg`
+
+Taken with reduced motion on, because the scroll-driven reveal animations leave off-screen sections blank in full-page captures.
+
+## Deviations and open questions
+
+1. **Performance below target:** Lighthouse mobile performance is 86-87, not 90+. The LCP element is the hero heading; the gap comes from simulated throttling. Already tried: `content-visibility` on below-fold sections, variable fonts, font preload. Want me to drop the hero entrance animation, or accept this?
+2. **First-load JS 151.6 KB vs 120 KB budget:** the Next.js 16 / React 19 baseline is 136.6 KB gzip on an empty page, so the budget cannot be met without leaving Next. Please confirm the budget should be relaxed.
+3. **Styling:** the design is ported 1:1 as inline style objects plus `globals.css` (container queries and scroll-driven animations kept from the design), not CSS Modules. No Tailwind or UI libraries.
+4. **`proxy.ts` instead of `middleware.ts`:** Next 16 renamed it; the old name is deprecated.
+5. **Fonts:** loaded as variable fonts through `next/font`. Cormorant italic 600 is not loaded because the design never uses it.
+6. **`next start` warning:** with `output: "standalone"` it prints a warning but works (documented in README).
+7. **Blog facts to verify:** the BIS hallmark / HUID post says a hallmark shows the BIS logo, purity and a 6-character alphanumeric HUID, and that buyers can check via the BIS Care app. I hedged with "rules can change" and made no claims about mandatory dates. Please have someone who knows the rules check it.
+8. **Post date:** blog posts are dated 2026-12-04 (build date) for BlogPosting and the sitemap. Change if you want a different date.
+9. **Read-time labels** (4/3/5 min) come from the design and do not exactly match the word counts.
+10. **Privacy page** is a plain-language draft and should be reviewed by the business owner (retention period is deliberately vague).
+11. **Rate limiter** is in memory (per instance, resets on restart) and trusts `X-Forwarded-For`; fine for one Droplet or one App Platform instance, not for several.
+12. **Site URL:** until `NEXT_PUBLIC_SITE_URL` is set, canonical links, sitemap and OG use the `https://example.com` placeholder.
+13. **No security headers or CSP** were added; recommended before launch.
+14. Unit tests were added although not requested.
+
+## REVIEW.md corrections
+
+`REVIEW.md` on `plan/landing-page` currently says "No review yet", so there is nothing to apply. I will check again after this push.
