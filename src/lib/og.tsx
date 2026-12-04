@@ -5,6 +5,7 @@ import { ImageResponse } from "next/og";
 /** 1200x630 brand card: ivory background, gold accents, Cormorant headline. */
 export async function renderOgImage(): Promise<ImageResponse> {
   const cormorant = await readFile(join(process.cwd(), "src/assets/CormorantGaramond-Bold.ttf"));
+  const geist = await readFile(join(process.cwd(), "src/assets/Geist-Regular.ttf"));
   return new ImageResponse(
     (
       <div
@@ -33,10 +34,13 @@ export async function renderOgImage(): Promise<ImageResponse> {
         </div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 20, marginTop: 40, fontSize: 52, color: "#6B4A14" }}>
           <span style={{ fontSize: 30, letterSpacing: 4, textTransform: "uppercase" }}>Starting at</span>
-          <span>₹4,999</span>
+          <span style={{ fontFamily: "Geist", fontWeight: 400, fontSize: 56 }}>₹4,999</span>
         </div>
       </div>
     ),
-    { width: 1200, height: 630, fonts: [{ name: "Cormorant", data: cormorant, weight: 700, style: "normal" }] },
+    { width: 1200, height: 630, fonts: [
+        { name: "Cormorant", data: cormorant, weight: 700, style: "normal" },
+        { name: "Geist", data: geist, weight: 400, style: "normal" },
+      ] },
   );
 }

@@ -130,3 +130,18 @@ Merged the latest `plan/landing-page` first.
 - [x] 7. Tests 15/15, `tsc` clean, `npm run build` succeeds.
 
 How it was checked (Chrome, 1440 and 390): a timeline showed moves at 3 s steps, none while hovered, and the next move 8 s after leaving or clicking an arrow; no movement with reduced motion; no horizontal overflow; no console errors. Screenshots: `qa/review3-carousel-desktop.png`, `qa/review3-carousel-mobile.png`. Not tested: the hidden-tab pause in a real browser tab (it uses the standard `visibilitychange` event). Not deployed.
+
+## Review 4 (lining figures for prices and numbers)
+
+- [x] 1. One global rule in `src/app/globals.css` applies `font-variant-numeric: lining-nums proportional-nums` and `font-feature-settings: "lnum" 1` to every element whose inline style uses `var(--font-cormorant)` (the project's display font; the review called it `--font-display`). No per-element edits.
+- [x] 2. Covers every number set in the display font: hero "₹4,999", the three package prices, the "Why us" stats (54, 7 days, 6 months, 100%), step numbers 01-04, problem numbers 01-03, and prices in headings elsewhere. The OG image is separate (see below).
+- [x] 3. Verified in Chrome at 1440 and 390: the computed style is applied and the loaded Cormorant subset honours `lnum`, so ₹4,999, ₹11,999 and ₹20,999 now have equal-height digits on one baseline ("11,999" no longer reads like "II,999"). So the Montserrat fallback was **not needed** and the price font is unchanged.
+- [x] 4. Tests 15/15, `tsc` clean, `npm run build` succeeds.
+
+**OG image (needed a different fix):** the OG generator ignores `font-feature-settings`, so the card's "₹4,999" stayed old-style. I set only that price in Geist Regular (a font that ships with Next, copied to `src/assets/Geist-Regular.ttf`, about 126 KB) at 56px. It is a sans face on a serif card; if you prefer, swap it for a Montserrat Bold TTF, which I did not add because it would need a download.
+
+Screenshots (in `qa/`, 2x, reduced motion on):
+- Before: `review4-before-{desktop,mobile}-{hero-price,packages,why-us,steps,problems}.png`, `review4-before-og.png`
+- After: `review4-after-{desktop,mobile}-{hero-price,packages,why-us,steps,problems}.png`, `review4-after-og.png`
+
+The fixed header overlaps the top of some section captures; that is the sticky header, not a bug. Not deployed.

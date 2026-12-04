@@ -28,3 +28,6 @@ input:focus,select:focus{outline:2px solid #B88A3A;outline-offset:1px;border-col
 }
 /* Below-the-fold sections skip layout/paint until near the viewport (keeps main-thread work low). */
 .defer{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+/* Cormorant defaults to old-style figures; use same-height lining figures for every number set in the display font. */
+[style*="--font-cormorant"]{font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1}
