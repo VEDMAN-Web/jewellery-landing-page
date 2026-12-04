@@ -9,7 +9,7 @@ const rawSlides = [
     img: "/portfolio/site-reyu.webp",
     alt: "Reyu Jewels lab-grown diamond website",
     fits: "Business",
-    desc: "Lab-grown diamond brand: diamond shapes, collections, certificates and WhatsApp enquiries.",
+    desc: "Lab-grown diamonds, certified.",
   },
   {
     name: "Amiee Jewels",
@@ -19,34 +19,37 @@ const rawSlides = [
     img: "/portfolio/site-amiee.webp",
     alt: "Amiee Jewels fine jewellery store",
     fits: "Premium Store",
-    desc: "Fine jewellery store with product catalogue, diamond guide and custom-design enquiries.",
+    desc: "Fine jewellery catalogue and store.",
   },
   {
     name: "Shringar",
     live: false,
+    href: "https://amieejewels.com",
     url: "shringar-bridal.in",
     img: "/portfolio/site-shringar.webp",
     alt: "Bridal gold jewellery website design",
     fits: "Starter",
-    desc: "Warm, traditional look for bridal, kundan and temple gold showrooms.",
+    desc: "Warm, traditional bridal gold look.",
   },
   {
     name: "Lune",
     live: false,
+    href: "https://amieejewels.com",
     url: "lunesilver.in",
     img: "/portfolio/site-lune.webp",
     alt: "Minimal silver jewellery store design",
     fits: "Premium Store",
-    desc: "Clean online store for silver, daily-wear and gifting brands.",
+    desc: "Clean online store for silver.",
   },
   {
     name: "Éclat",
     live: false,
+    href: "https://reyujewels.com",
     url: "eclatdiamonds.in",
     img: "/portfolio/site-eclat.webp",
     alt: "Dark luxury diamond website design",
     fits: "Business",
-    desc: "Dark, high-luxury look for solitaires, loose diamonds and certified stones.",
+    desc: "Dark luxury for solitaires.",
   },
 ];
 
@@ -62,18 +65,13 @@ export interface Slide {
   tagBg: string;
   tagInk: string;
   href: string;
-  target: string;
-  cta: string;
 }
 
 export const slides: Slide[] = rawSlides.map((s) => ({
   ...s,
-  href: s.live ? s.href! : "#quote",
   tag: s.live ? "Live website" : "Design style",
   tagBg: s.live ? "#1F6B45" : "#2B2118",
   tagInk: s.live ? "#FFFFFF" : "#F1D795",
-  target: s.live ? "_blank" : "_self",
-  cta: s.live ? "Visit live site ↗" : "I want this style →",
 }));
 
 export const problems = [

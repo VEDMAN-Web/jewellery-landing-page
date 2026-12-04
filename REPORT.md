@@ -116,3 +116,17 @@ Merged the latest `plan/landing-page` first.
 - [x] 11. Tests: 15/15. `tsc` clean. `npm run build` succeeds. Browser check on desktop (1440) and mobile (390): no select, email field present, no progress bar or payment line, no horizontal overflow, no console errors, payloads correct with and without a package click. Screenshots: `qa/review2-form-desktop.png`, `qa/review2-form-mobile.png`.
 
 Not tested: a real MongoDB insert of the new `email` field (the browser test mocked the API response). Not deployed.
+
+## Review 3 (portfolio carousel)
+
+Merged the latest `plan/landing-page` first.
+
+- [x] 1. Fake browser URL bar (dots + address pill) removed; each card starts with the screenshot.
+- [x] 2. The whole card is one `<a target="_blank" rel="noopener">` with `aria-label="Open {name} website"`; hover lift kept; no nested links or buttons (checked: 0). The two clone sets used for the infinite loop are `aria-hidden` and `tabIndex=-1`, so keyboard users tab through 5 links, not 15.
+- [x] 3. "Visit live site ↗" and "I want this style →" removed (the unused `cta`/`target` fields are gone from the slide data).
+- [x] 4. Links: Reyu Jewels and Éclat go to https://reyujewels.com; Amiee Jewels, Shringar and Lune go to https://amieejewels.com.
+- [x] 5. Text area: tags and name kept; description is one line (`nowrap`, `overflow: hidden`, `text-overflow: ellipsis`) and shortened so it fits without cutting off at 1440 and 390; padding 14px 18px 16px; name 24px. Screenshot keeps full width at 1520:730 (card height about 299 px on desktop, 283 px on mobile).
+- [x] 6. Autoplay: one card every 3 s, smooth slide, infinite loop on the existing clone logic. Pauses while a mouse hovers or a finger is down, and resumes 5 s after the last interaction (hover leave, touch end, arrow, dot, swipe), so the first move after an interaction comes about 8 s later. Pauses while the tab is hidden and does not autoplay with `prefers-reduced-motion`. Hover uses pointer events limited to a real mouse, so a tap on a phone cannot leave it paused. Arrows, dots and swipe unchanged.
+- [x] 7. Tests 15/15, `tsc` clean, `npm run build` succeeds.
+
+How it was checked (Chrome, 1440 and 390): a timeline showed moves at 3 s steps, none while hovered, and the next move 8 s after leaving or clicking an arrow; no movement with reduced motion; no horizontal overflow; no console errors. Screenshots: `qa/review3-carousel-desktop.png`, `qa/review3-carousel-mobile.png`. Not tested: the hidden-tab pause in a real browser tab (it uses the standard `visibilitychange` event). Not deployed.

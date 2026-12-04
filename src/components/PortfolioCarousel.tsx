@@ -2,12 +2,13 @@
 
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type TouchEvent } from "react";
 import { slides } from "@/lib/site-data";
 
 const N = slides.length;
 const SLIDE_MS = 640;
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 3000;
+const RESUME_MS = 5000;
 // Three copies of the slides give an infinite loop; the index is silently reset after each move.
 const cards = [...slides, ...slides, ...slides].map((s, k) => ({
   ...s,
@@ -22,6 +23,10 @@ export function PortfolioCarousel() {
   const busy = useRef(false);
   const fixTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touchX = useRef<number | null>(null);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hovering = useRef(false);
+  const touching = useRef(false);
+  const [tabHidden, setTabHidden] = useState(false);
 
   const step = useCallback((dir: number) => {
     if (busy.current) return;
@@ -42,38 +47,69 @@ export function PortfolioCarousel() {
   }, []);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || tabHidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => step(1), AUTOPLAY_MS);
     return () => clearInterval(t);
-  }, [paused, step]);
+  }, [paused, tabHidden, step]);
+
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.visibilityState === "hidden");
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
 
   useEffect(
     () => () => {
       if (fixTimer.current) clearTimeout(fixTimer.current);
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
     },
     [],
   );
 
-  const pause = () => setPaused(true);
+  const holdPause = () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = null;
+    setPaused(true);
+  };
+  /** Autoplay restarts RESUME_MS after the last interaction, unless the pointer or a finger is still on the carousel. */
+  const resumeLater = () => {
+    holdPause();
+    if (hovering.current || touching.current) return;
+    resumeTimer.current = setTimeout(() => setPaused(false), RESUME_MS);
+  };
   const prev = () => {
-    pause();
+    resumeLater();
     step(-1);
   };
   const next = () => {
-    pause();
+    resumeLater();
     step(1);
   };
+  const pointerEnter = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    hovering.current = true;
+    holdPause();
+  };
+  const pointerLeave = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    hovering.current = false;
+    resumeLater();
+  };
   const touchStart = (e: TouchEvent) => {
+    touching.current = true;
+    holdPause();
     touchX.current = e.touches[0]?.clientX ?? null;
   };
   const touchEnd = (e: TouchEvent) => {
+    touching.current = false;
+    resumeLater();
     const start = touchX.current;
     touchX.current = null;
     const end = e.changedTouches[0]?.clientX;
     if (start == null || end == null) return;
     const dx = end - start;
     if (Math.abs(dx) > 40) {
-      pause();
       step(dx < 0 ? 1 : -1);
     }
   };
@@ -86,7 +122,7 @@ export function PortfolioCarousel() {
       idxRef.current = N + k;
       setIdx(N + k);
       setAnim(true);
-      setPaused(true);
+      resumeLater();
     },
     label: "Show " + s.name,
     w: k === active ? "28px" : "10px",
@@ -222,7 +258,9 @@ export function PortfolioCarousel() {
             className="car reveal"
             onTouchStart={touchStart}
             onTouchEnd={touchEnd}
-            onMouseEnter={pause}
+            onPointerEnter={pointerEnter}
+            onPointerLeave={pointerLeave}
+            onTouchCancel={touchEnd}
             style={{ position: "relative", overflow: "hidden", margin: "-12px 0", padding: "12px 0 20px" }}
           >
             <div
@@ -235,9 +273,15 @@ export function PortfolioCarousel() {
               }}
             >
               {cards.map((s, k) => (
-                <div
+                <a
                   key={k}
                   className="lift"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Open ${s.name} website`}
+                  aria-hidden={k < N || k >= 2 * N ? true : undefined}
+                  tabIndex={k < N || k >= 2 * N ? -1 : undefined}
                   style={{
                     flex: "0 0 calc((100% - (var(--pv) - 1) * 24px) / var(--pv))",
                     minWidth: "0",
@@ -248,43 +292,10 @@ export function PortfolioCarousel() {
                     background: "#FFFFFF",
                     border: "1px solid #E8DCC6",
                     boxShadow: "0 8px 22px rgba(43,33,24,0.08)",
+                    color: "inherit",
+                    textDecoration: "none",
                   }}
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                      padding: "9px 12px",
-                      background: "#F3ECDF",
-                      borderBottom: "1px solid #E8DCC6",
-                    }}
-                  >
-                    <span
-                      style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#E3B3A6" }}
-                    ></span>
-                    <span
-                      style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#E8D29C" }}
-                    ></span>
-                    <span
-                      style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#B9D3B0" }}
-                    ></span>
-                    <span
-                      style={{
-                        marginLeft: "8px",
-                        padding: "3px 10px",
-                        borderRadius: "999px",
-                        background: "#FFFFFF",
-                        fontSize: "11px",
-                        color: "#5E5346",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                      }}
-                    >
-                      {s.url}
-                    </span>
-                  </div>
                   <Image
                     src={s.img}
                     alt={s.alt}
@@ -304,10 +315,10 @@ export function PortfolioCarousel() {
                   />
                   <div
                     style={{
-                      padding: "18px 20px 20px",
+                      padding: "14px 18px 16px",
                       display: "flex",
                       flexDirection: "column",
-                      gap: "8px",
+                      gap: "6px",
                       flex: "1",
                     }}
                   >
@@ -346,7 +357,7 @@ export function PortfolioCarousel() {
                       style={{
                         margin: "0",
                         fontFamily: "var(--font-cormorant)",
-                        fontSize: "28px",
+                        fontSize: "24px",
                         fontWeight: "600",
                         lineHeight: "1.1",
                       }}
@@ -359,30 +370,15 @@ export function PortfolioCarousel() {
                         fontSize: "14px",
                         color: "#4A4036",
                         lineHeight: "1.55",
-                        flex: "1",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
                       }}
                     >
                       {s.desc}
                     </p>
-                    <a
-                      href={s.href}
-                      target={s.target}
-                      rel="noopener"
-                      style={{
-                        alignSelf: "flex-start",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        minHeight: "44px",
-                        fontSize: "14px",
-                        fontWeight: "700",
-                        color: "#6B4A14",
-                        textDecoration: "none",
-                      }}
-                    >
-                      {s.cta}
-                    </a>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>
