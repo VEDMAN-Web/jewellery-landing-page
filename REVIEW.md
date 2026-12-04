@@ -16,3 +16,19 @@ Note: you branched before the plan was updated. Hosting changed to the owner's E
 - [ ] 8. BIS/HUID post: fine as written (hedged). Do not add mandatory dates.
 
 When done: update REPORT.md with a "Review 1" section ticking each item and the new Lighthouse score, then push `build/landing-page`. Do not deploy; the planner does that.
+
+## Review 2: lead form changes requested by the owner (after go-live)
+
+Context: the site is LIVE at https://jewellery.sparkbetatech.com from `build/landing-page`. These owner requests override the design file for the lead form. Keep everything mobile + desktop perfect.
+
+- [ ] 1. Remove the progress bar ("x of 4 done" label, percentage and bar) and the `onInput` counting logic that only fed it.
+- [ ] 2. Remove the "Package" select from the form. Add an **Email** field in its place (`type="email"`, `autocomplete="email"`, `inputmode="email"`, label "Email", 48px height like the other inputs).
+- [ ] 3. Required fields are now ONLY: Your name, WhatsApp number. **Email and Jewellery business name are optional**: no `required`, no asterisk in the label.
+- [ ] 4. Remove the line under the button: "No payment now · Your number is never shared".
+- [ ] 5. Package choice is still captured without the select: when a visitor clicks a package button in the pricing section ("Choose Starter/Business/Premium"), remember that package in client state and send it with the lead; if none was clicked, send `package: "Not selected"`. Do not show it in the form.
+- [ ] 6. API `POST /api/leads`: `business` optional (0–120 chars), `email` optional (if present, must be a valid email, max 120 chars, stored lower-cased), `package` allowed values add `"Not selected"`. Store `email` in Mongo. Update the unit tests for the new rules.
+- [ ] 7. Admin `/admin/leads` table and `/admin/leads.csv`: add an Email column.
+- [ ] 8. Success state + WhatsApp prefilled message: don't mention a package when it is "Not selected" (e.g. "Thank you, {name}! Your request is in." and WhatsApp text "Hi SparkBeta, I am {name}{ from business}. I just requested a quote for a jewellery website."). When a package was chosen, keep mentioning it.
+- [ ] 9. Meta Pixel Lead event: `value` = chosen package price, or 0 when "Not selected".
+- [ ] 10. How-it-works step 1 title "Share 4 details" → "Share your details".
+- [ ] 11. Run tests + build, add a "Review 2" section to REPORT.md ticking each item, push `build/landing-page`. Do not deploy; the planner deploys to the server.
