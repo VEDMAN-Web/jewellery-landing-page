@@ -4,7 +4,7 @@ import { steps } from "@/lib/site-data";
 export function HowItWorks() {
   return (
     <>
-      <section
+      <section className="defer"
         style={{
           padding: "clamp(40px, 4.5cqw, 64px) 20px",
           background:

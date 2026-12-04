@@ -5,7 +5,7 @@ import { PackageButton } from "./PackageButton";
 export function Packages() {
   return (
     <>
-      <section
+      <section className="defer"
         id="packages"
         style={{ padding: "clamp(40px, 4.5cqw, 64px) 20px", background: "#FFFFFF", scrollMarginTop: "70px" }}
       >

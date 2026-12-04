@@ -5,16 +5,15 @@ import { PixelEvents } from "@/components/PixelEvents";
 import { SEO_DESCRIPTION, SEO_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+// latin-ext is included (and so preloaded) because the rupee sign lives in it; the hero price is the LCP element.
 const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--font-cormorant",
 });
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
   display: "swap",
   variable: "--font-montserrat",
 });

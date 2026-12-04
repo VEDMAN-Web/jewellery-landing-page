@@ -5,7 +5,7 @@ import { posts } from "@/lib/site-data";
 export function BlogTeaser() {
   return (
     <>
-      <section
+      <section className="defer"
         id="blog"
         style={{ padding: "clamp(40px, 4.5cqw, 64px) 20px", background: "#FBF8F2", scrollMarginTop: "70px" }}
       >

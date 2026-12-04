@@ -5,7 +5,7 @@ export function FinalCta() {
   const wa = WA_DEFAULT;
   return (
     <>
-      <section
+      <section className="defer"
         style={{
           padding: "clamp(40px, 4.5cqw, 64px) 20px",
           background: "linear-gradient(135deg, #F7E4DA 0%, #F3E8CC 50%, #ECE6F3 100%)",

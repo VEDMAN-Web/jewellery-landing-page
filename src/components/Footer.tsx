@@ -6,7 +6,7 @@ export function Footer({ home = false }: { home?: boolean }) {
   const wa = WA_DEFAULT;
   return (
     <>
-      <footer style={{ padding: "40px 20px 110px", background: "#2B2118", color: "#E9DFCC" }}>
+      <footer className="defer" style={{ padding: "40px 20px 110px", background: "#2B2118", color: "#E9DFCC" }}>
         <div
           style={{
             maxWidth: "1200px",

@@ -4,7 +4,7 @@ import { stats } from "@/lib/site-data";
 export function WhyUs() {
   return (
     <>
-      <section style={{ padding: "clamp(40px, 4.5cqw, 64px) 20px", background: "#2B2118", color: "#F3E9D6" }}>
+      <section className="defer" style={{ padding: "clamp(40px, 4.5cqw, 64px) 20px", background: "#2B2118", color: "#F3E9D6" }}>
         <div
           style={{
             maxWidth: "1200px",

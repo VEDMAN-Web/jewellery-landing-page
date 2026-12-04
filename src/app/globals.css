@@ -26,3 +26,5 @@ input:focus,select:focus{outline:2px solid #B88A3A;outline-offset:1px;border-col
   min-height: 100vh;
   overflow-x: clip;
 }
+/* Below-the-fold sections skip layout/paint until near the viewport (keeps main-thread work low). */
+.defer{content-visibility:auto;contain-intrinsic-size:auto 800px}

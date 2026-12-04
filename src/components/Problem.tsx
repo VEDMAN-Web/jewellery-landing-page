@@ -4,7 +4,7 @@ import { problems } from "@/lib/site-data";
 export function Problem() {
   return (
     <>
-      <section style={{ padding: "clamp(40px, 4.5cqw, 64px) 20px", background: "#FFFFFF" }}>
+      <section className="defer" style={{ padding: "clamp(40px, 4.5cqw, 64px) 20px", background: "#FFFFFF" }}>
         <div
           style={{
             maxWidth: "1200px",
