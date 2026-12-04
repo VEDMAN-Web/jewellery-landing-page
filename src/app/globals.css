@@ -1,0 +1,28 @@
+body{margin:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.88)}60%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes shine{0%{background-position:180% 0}100%{background-position:-80% 0}}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tip{0%,30%{opacity:0;transform:translateX(10px)}38%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateX(10px);visibility:hidden}}
+@keyframes spark{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1);opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 28px 60px rgba(107,74,20,.18)}50%{box-shadow:0 28px 72px rgba(184,138,58,.42)}}
+@keyframes nudge{0%,88%,100%{transform:none}92%{transform:rotate(-10deg) scale(1.08)}96%{transform:rotate(10deg) scale(1.08)}}
+.a-up{animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.a-pop{animation:pop .55s cubic-bezier(.22,1,.36,1) both}
+@supports (animation-timeline:view()){.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+.shine{background-size:220% 100% !important;animation:shine 5s linear infinite}.glow{animation:glow 3.6s ease-in-out infinite}.ring{animation:ring 1.8s ease-out infinite}.nudge{animation:nudge 6s ease-in-out 3s infinite}.tip{animation:tip 9s ease-out both;pointer-events:none}.spin{animation:spin .8s linear infinite}
+.lift{transition:transform .3s cubic-bezier(.22,1,.36,1)}.lift:hover{transform:translateY(-4px)}.btn{transition:transform .2s ease,filter .2s ease}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s ease-out forwards}.draw2{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .35s .5s ease-out forwards}.spark{animation:spark .9s .45s ease-out both}.bar{transition:width .45s cubic-bezier(.22,1,.36,1)}
+input:focus,select:focus{outline:2px solid #B88A3A;outline-offset:1px;border-color:#B88A3A !important}details summary{list-style:none}details summary::-webkit-details-marker{display:none}details .chev{transition:transform .3s ease}details[open] .chev{transform:rotate(45deg)}
+.car{--pv:3}.bub{bottom:22px}.only-sm{display:none !important}
+@container (max-width:1020px){.car{--pv:2}}@container (max-width:860px){.hide-sm{display:none !important}.only-sm{display:flex !important}.bub{bottom:96px}}@container (max-width:640px){.car{--pv:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.draw,.draw2{stroke-dashoffset:0}}
+.page-shell{
+  container-type: inline-size;
+  font-family: var(--font-montserrat);
+  color: #2B2118;
+  background: #FBF8F2;
+  min-height: 100vh;
+  overflow-x: clip;
+}
