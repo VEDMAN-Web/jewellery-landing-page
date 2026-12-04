@@ -32,3 +32,15 @@ Context: the site is LIVE at https://jewellery.sparkbetatech.com from `build/lan
 - [ ] 9. Meta Pixel Lead event: `value` = chosen package price, or 0 when "Not selected".
 - [ ] 10. How-it-works step 1 title "Share 4 details" → "Share your details".
 - [ ] 11. Run tests + build, add a "Review 2" section to REPORT.md ticking each item, push `build/landing-page`. Do not deploy; the planner deploys to the server.
+
+## Review 3: portfolio carousel changes requested by the owner
+
+Can be done together with Review 2. Keep mobile + desktop perfect.
+
+- [ ] 1. Remove the fake browser URL bar (the three dots + address pill) from the top of every card. The card starts directly with the website screenshot.
+- [ ] 2. Make the WHOLE card a single link (`<a>` wrapping the card, `target="_blank" rel="noopener"`, descriptive `aria-label` like "Open Reyu Jewels website"). Keep the hover lift. No nested links or buttons inside the card.
+- [ ] 3. Remove the "Visit live site ↗" and "I want this style →" buttons.
+- [ ] 4. Link targets: Reyu Jewels → https://reyujewels.com, Amiee Jewels → https://amieejewels.com, Éclat → https://reyujewels.com, Shringar → https://amieejewels.com, Lune → https://amieejewels.com.
+- [ ] 5. Smaller text area, bigger preview: keep the two tags (e.g. "LIVE WEBSITE" / "DESIGN STYLE" and "FITS …") and the name; shorten the description to ONE short line (`white-space: nowrap; overflow: hidden; text-overflow: ellipsis`); reduce the text padding to about 14px 18px 16px and the name to about 24px. The screenshot keeps its full width and natural aspect ratio (1520:730), so it gets visually bigger once the URL bar and buttons are gone.
+- [ ] 6. Autoplay: move one card to the right every **3 seconds**, smooth slide, infinite loop (keep the existing seamless clone logic). Pause while the pointer hovers the carousel or during a touch, then **resume automatically 5 seconds after the last interaction** (do not stop permanently). Pause when the tab is hidden (`document.visibilityState`). Respect `prefers-reduced-motion` (no autoplay then). Arrows, dots and swipe stay as they are.
+- [ ] 7. Run tests + build, add a "Review 3" section to REPORT.md, push `build/landing-page`. Do not deploy.
