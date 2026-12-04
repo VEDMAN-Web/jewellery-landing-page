@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { plans, freebies } from "@/lib/site-data";
+import { DOMAIN_HOSTING_RANGE, WA_APP_QUOTE } from "@/lib/site";
 import { PackageButton } from "./PackageButton";
 
 export function Packages() {
@@ -326,10 +327,16 @@ export function Packages() {
               ))}
             </div>
             <p style={{ margin: "0", textAlign: "center", fontSize: "13px", color: "#5E5346" }}>
-              You own your website · Domain &amp; hosting billed at actual cost · Upgrade anytime, pay only
-              the difference
+              You own your website · Domain &amp; hosting: approx {DOMAIN_HOSTING_RANGE} per year, billed at
+              actual cost · Upgrade anytime, pay only the difference
             </p>
           </div>
+          <p style={{ margin: "0", textAlign: "center", fontSize: "14px", color: "#5E5346" }}>
+            Need a mobile app?{" "}
+            <a href={WA_APP_QUOTE} target="_blank" rel="noopener" style={{ color: "#1F6B45", fontWeight: 700 }}>
+              Ask us for a custom quote
+            </a>
+          </p>
         </div>
       </section>
     </>

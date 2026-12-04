@@ -145,3 +145,44 @@ Screenshots (in `qa/`, 2x, reduced motion on):
 - After: `review4-after-{desktop,mobile}-{hero-price,packages,why-us,steps,problems}.png`, `review4-after-og.png`
 
 The fixed header overlaps the top of some section captures; that is the sticky header, not a bug. Not deployed.
+
+## Review 5 (pre-ads audit)
+
+### Plan (written before coding)
+
+Assumptions: "mobile" means the site's existing breakpoint, a container width of 860px or less (the `.hide-sm` / `.only-sm` classes), as the review says "below your existing mobile breakpoint". The existing bottom bar (dark pill with price and one button) is replaced by the two-button bar. Tracking files, the honeypot field, `/api/leads` and `lib/leads*.ts` are not touched.
+
+Files I expect to touch, per item:
+1. Reply hours: `src/lib/site.ts` (constants), `src/components/LeadForm.tsx` (badge and success list copy only, not `track`), `src/lib/site-data.ts` (step 01), `src/app/globals.css` (short/long badge show-hide).
+2. Amiee switch: `src/lib/site-data.ts`; grep other files for Amiee references (sitemap, schema, alt text).
+3. App quote line: `src/components/Packages.tsx`.
+4. Domain and hosting range: `src/lib/site.ts`, `src/components/Packages.tsx`, `src/lib/site-data.ts` (FAQ).
+5. Mobile bar: `src/components/FloatingCta.tsx`, a new small client component for the form-visibility observer, `src/app/globals.css`, `src/app/layout.tsx` (viewport-fit so the safe-area padding works).
+6. Package chip: `src/components/LeadForm.tsx` (existing `pkg` state only).
+7. CLS: measure first with Lighthouse mobile on the production build; fix files depend on what shifts.
+8. Reviews: new `src/content/reviews.ts`, new `src/components/Reviews.tsx`, `src/app/page.tsx`.
+9. Favicon: new `src/app/favicon.ico`, built with a one-off script outside the repo.
+10. Checks: browser runs at 390 and 1440, `qa/review5-*` screenshots, tests, `tsc`, build, this section, `REVIEW-NOTES.md`.
+
+### Results
+
+Merged the latest `plan/landing-page` first. Not touched (checked with `git diff`): `MetaPixel.tsx`, `PixelEvents.tsx`, `lib/pixel.ts`, `lib/tracking.ts`, `lib/capi.ts`, the `track(...)` call, the `company_website` honeypot, `/api/leads`, `lib/leads*.ts`.
+
+- [x] 1. Reply time: `REPLY_HOURS` (and a short form `REPLY_HOURS_SHORT`) in `src/lib/site.ts`. Form badge, the success-list line and How-it-works step 01 now include the hours (also the "Opens a chat with..." line now reads the constant, same text). At 480px or less the badge switches to "Reply in 15 min · Mon–Sat 9–6" with CSS show/hide; checked at 390 (one line) and 1440 (full text, one line).
+- [x] 2. `SHOW_AMIEE = true` at the top of `src/lib/site-data.ts`, with a comment. Tested with `false`: Amiee gone from the page (no link, label or image), Shringar and Lune link to https://reyujewels.com, and the carousel loops correctly with 4 cards (9 clicks on Next from Reyu lands on Shringar, as 9 mod 4 predicts; 4 dots). Left `true`. Grep found no Amiee reference outside `site-data.ts` (nothing in schema or sitemap).
+- [x] 3. Headline, title, meta and OG untouched. Added the line "Need a mobile app? Ask us for a custom quote" under the "Free with every package" box; the link is a normal `https://wa.me/` link with the message "Hi SparkBeta, I need a quote for a jewellery mobile app."
+- [x] 4. `DOMAIN_HOSTING_RANGE = "₹3,000–5,000"` in `src/lib/site.ts`; the packages footer line and the FAQ answer both read it, so the FAQ JSON-LD updates too.
+- [x] 5. Mobile bar (container 860px or less): the floating bubble and tooltip are hidden there; the bottom bar has two equal 48px buttons (WhatsApp on #25D366, Get free quote in gold), safe-area padding, and slides away while `#quote` is on screen (IntersectionObserver in the new `MobileQuoteBar.tsx`). Page-end spacer added so nothing is covered: at the bottom of the page the footer ends exactly where the bar starts. Added `viewportFit: "cover"` so the safe-area padding takes effect on notched phones. Desktop is unchanged (bubble shown, no bar).
+- [x] 6. Package chip "Package: Business ✓ (change)" under the form heading, only when `pkg !== "Not selected"`, using the existing `pkg` state; "(change)" links to `#packages`. No new state, `track` untouched.
+- [x] 7. CLS. Lighthouse mobile on load already measured 0 (3 runs), so the audit's 0.21 comes from shifts after load. I measured a full scroll-through with 4x CPU throttling (mobile 390 and desktop 1440). **Before:** mobile 0.179 (7 shifts, every one on the floating WhatsApp bubble), desktop 0.023. **After:** mobile 0 (no shifts), desktop 0.021 (bubble, unchanged by design, under 0.1). The fix is item 5: the bubble is no longer rendered on mobile and the new bar did not shift. I identified the shifting element by measurement; the underlying reason (the sticky bubble moving while below-the-fold sections render during scroll) is my inference, not proven. Lighthouse performance score after: 95, 95, 95 (was 97-99 before this review; not investigated further, still above 90). First-load JS 152.6 KB gzip (within the 160 KB budget).
+- [x] 8. `src/content/reviews.ts` (typed, empty) and `src/components/Reviews.tsx` ("What jewellers say", returns `null` when empty) placed right after `<WhyUs />`. No Review or AggregateRating schema. For the layout check I filled it locally, took screenshots into the scratchpad (not in `qa/`, not committed), then emptied it again; the final build has no "What jewellers say" on the page.
+- [x] 9. `src/app/favicon.ico` (16, 32, 48 px, 2.2 KB) generated from `icon.svg` with a one-off script outside the repo (no dependency added). `/favicon.ico` returns 200 `image/x-icon` on the production build.
+- [x] 10. Checks at 390 and 1440: no console errors apart from the mocked 400 response used in the validation test. Validation: an empty submit is blocked by the browser (name and phone flagged), and an invalid phone shows the server-side error; the lead API was mocked in the browser, so **no real lead was sent**. Tests 15/15, `tsc` clean, `npm run build` succeeds.
+
+Screenshots (`qa/review5-*`): `desktop-hero`, `desktop-packages`, `desktop-form-chip`, `mobile-hero`, `mobile-packages`, `mobile-form-chip`, `mobile-bar-visible`, `mobile-bar-hidden-form`, `mobile-page-end`.
+
+Needs the owner's attention:
+- The WhatsApp button text and icon are dark green (#06361B) on #25D366, not white, because white on that green has poor contrast (about 2:1). Say if you want white.
+- On first load at 390 the bar is hidden, because the quote form is already on screen at the top; it appears once you scroll past the form.
+- The chip sits directly under the form heading rather than above the reply-time badge.
+- Not verified: safe-area padding on a real notched phone, and Meta Pixel events (the code is untouched, but I did not re-test them). Not deployed.

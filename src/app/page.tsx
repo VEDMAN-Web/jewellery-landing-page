@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Packages } from "@/components/Packages";
 import { PortfolioCarousel } from "@/components/PortfolioCarousel";
 import { Problem } from "@/components/Problem";
+import { Reviews } from "@/components/Reviews";
 import { Shell } from "@/components/Shell";
 import { WhyUs } from "@/components/WhyUs";
 import { faqLd, professionalServiceLd, serviceLd } from "@/lib/jsonld";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <Problem />
       <HowItWorks />
       <WhyUs />
+      <Reviews />
       <Faq />
       <BlogTeaser />
       <FinalCta />

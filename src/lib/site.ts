@@ -9,7 +9,16 @@ export const SELECT_PACKAGE_EVENT = "select-package";
 export const waLink = (message: string): string =>
   `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(message)}`;
 
+/** Hours in which the 15-minute WhatsApp reply promise applies. */
+export const REPLY_HOURS = "Mon–Sat, 9 AM–6 PM";
+export const REPLY_HOURS_SHORT = "Mon–Sat 9–6";
+
+/** Approximate yearly domain and hosting cost shown in the packages footer and the FAQ. */
+export const DOMAIN_HOSTING_RANGE = "₹3,000–5,000";
+
 export const WA_DEFAULT = waLink("Hi SparkBeta, I want a premium website for my jewellery business.");
+
+export const WA_APP_QUOTE = waLink("Hi SparkBeta, I need a quote for a jewellery mobile app.");
 
 export const ADDRESS = {
   street: "CyberCity IT Park, near VIP Circle, Mota Varachha",

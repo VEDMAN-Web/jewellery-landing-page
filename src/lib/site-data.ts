@@ -1,10 +1,18 @@
+import { DOMAIN_HOSTING_RANGE, REPLY_HOURS } from "./site";
+
 // Copy and data ported 1:1 from design/Main.dc.html.
+
+/** Set to false to drop the Amiee Jewels card; Shringar and Lune then link to Reyu Jewels instead. */
+export const SHOW_AMIEE = true;
+const REYU_URL = "https://reyujewels.com";
+const AMIEE_URL = "https://amieejewels.com";
+const FALLBACK_URL = SHOW_AMIEE ? AMIEE_URL : REYU_URL;
 
 const rawSlides = [
   {
     name: "Reyu Jewels",
     live: true,
-    href: "https://reyujewels.com",
+    href: REYU_URL,
     url: "reyujewels.com",
     img: "/portfolio/site-reyu.webp",
     alt: "Reyu Jewels lab-grown diamond website",
@@ -14,7 +22,7 @@ const rawSlides = [
   {
     name: "Amiee Jewels",
     live: true,
-    href: "https://amieejewels.com",
+    href: AMIEE_URL,
     url: "amieejewels.com",
     img: "/portfolio/site-amiee.webp",
     alt: "Amiee Jewels fine jewellery store",
@@ -24,7 +32,7 @@ const rawSlides = [
   {
     name: "Shringar",
     live: false,
-    href: "https://amieejewels.com",
+    href: FALLBACK_URL,
     url: "shringar-bridal.in",
     img: "/portfolio/site-shringar.webp",
     alt: "Bridal gold jewellery website design",
@@ -34,7 +42,7 @@ const rawSlides = [
   {
     name: "Lune",
     live: false,
-    href: "https://amieejewels.com",
+    href: FALLBACK_URL,
     url: "lunesilver.in",
     img: "/portfolio/site-lune.webp",
     alt: "Minimal silver jewellery store design",
@@ -44,7 +52,7 @@ const rawSlides = [
   {
     name: "Éclat",
     live: false,
-    href: "https://reyujewels.com",
+    href: REYU_URL,
     url: "eclatdiamonds.in",
     img: "/portfolio/site-eclat.webp",
     alt: "Dark luxury diamond website design",
@@ -67,12 +75,14 @@ export interface Slide {
   href: string;
 }
 
-export const slides: Slide[] = rawSlides.map((s) => ({
-  ...s,
-  tag: s.live ? "Live website" : "Design style",
-  tagBg: s.live ? "#1F6B45" : "#2B2118",
-  tagInk: s.live ? "#FFFFFF" : "#F1D795",
-}));
+export const slides: Slide[] = rawSlides
+  .filter((s) => SHOW_AMIEE || s.name !== "Amiee Jewels")
+  .map((s) => ({
+    ...s,
+    tag: s.live ? "Live website" : "Design style",
+    tagBg: s.live ? "#1F6B45" : "#2B2118",
+    tagInk: s.live ? "#FFFFFF" : "#F1D795",
+  }));
 
 export const problems = [
   {
@@ -102,7 +112,7 @@ export const freebies = [
 ];
 
 export const steps = [
-  { n: "01", t: "Share your details", d: "Fill the form. We WhatsApp you within 15 minutes with your quote." },
+  { n: "01", t: "Share your details", d: "Fill the form. We WhatsApp you within 15 minutes (" + REPLY_HOURS + ") with your quote." },
   { n: "02", t: "Free design call", d: "We understand your brand, collection and customers. No charge." },
   {
     n: "03",
@@ -130,7 +140,7 @@ export const faqs = [
   },
   {
     q: "Are there any hidden costs?",
-    a: "No. The package price is one-time. Only your domain and hosting are paid separately, at actual cost, and we set them up for you.",
+    a: `No. The package price is one-time. Only your domain and hosting are paid separately: approx ${DOMAIN_HOSTING_RANGE} per year, billed at actual cost, and we set them up for you.`,
   },
   {
     q: "How do I pay?",

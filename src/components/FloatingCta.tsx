@@ -1,13 +1,15 @@
-import type { CSSProperties } from "react";
 import { WA_DEFAULT } from "@/lib/site";
+import { MobileQuoteBar } from "./MobileQuoteBar";
 
 export function FloatingCta() {
   const wa = WA_DEFAULT;
   return (
     <>
+      {/* Keeps the end of the page clear of the mobile bar (10px top + 48px button + 12px bottom + safe area). */}
+      <div className="only-sm" aria-hidden="true" style={{ height: "calc(70px + env(safe-area-inset-bottom))" }} />
       <div style={{ position: "sticky", bottom: "0", height: "0", zIndex: "30" }}>
         <div
-          className="bub"
+          className="bub hide-sm"
           style={{ position: "absolute", right: "18px", display: "flex", alignItems: "center", gap: "10px" }}
         >
           <span
@@ -61,63 +63,7 @@ export function FloatingCta() {
             </svg>
           </a>
         </div>
-        <div
-          className="only-sm"
-          style={{
-            position: "absolute",
-            left: "0",
-            right: "0",
-            bottom: "0",
-            justifyContent: "center",
-            padding: "10px 12px 12px",
-            background: "linear-gradient(180deg, rgba(251,248,242,0) 0%, rgba(251,248,242,0.9) 45%)",
-          }}
-        >
-          <div
-            style={{
-              flex: "1",
-              maxWidth: "640px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "10px",
-              padding: "10px 10px 10px 16px",
-              borderRadius: "18px",
-              background: "rgba(43,33,24,0.94)",
-              backdropFilter: "blur(14px)",
-              WebkitBackdropFilter: "blur(14px)",
-              boxShadow: "0 12px 30px rgba(43,33,24,0.3)",
-            }}
-          >
-            <span style={{ display: "flex", flexDirection: "column", minWidth: "0" }}>
-              <span style={{ fontSize: "12px", color: "#D9CDB8", whiteSpace: "nowrap" }}>
-                Jewellery website
-              </span>
-              <span style={{ fontSize: "16px", fontWeight: "700", color: "#F1D795", whiteSpace: "nowrap" }}>
-                from ₹4,999
-              </span>
-            </span>
-            <a
-              className="btn"
-              href="#quote"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                minHeight: "48px",
-                padding: "0 18px",
-                borderRadius: "12px",
-                background: "linear-gradient(135deg, #94692A 0%, #D9B56A 50%, #94692A 100%)",
-                color: "#1A1408",
-                fontSize: "15px",
-                fontWeight: "700",
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Get free quote →
-            </a>
-          </div>
-        </div>
+        <MobileQuoteBar />
       </div>
     </>
   );

@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { PACKAGE_PRICES, type PackageName } from "@/lib/leads";
 import { track } from "@/lib/pixel";
 import { collectTracking } from "@/lib/tracking";
-import { SELECT_PACKAGE_EVENT, WA_DEFAULT, waLink } from "@/lib/site";
+import { REPLY_HOURS, REPLY_HOURS_SHORT, SELECT_PACKAGE_EVENT, WA_DEFAULT, waLink } from "@/lib/site";
 
 export function LeadForm() {
   const [stage, setStage] = useState<"form" | "sending" | "sent">("form");
@@ -131,7 +131,8 @@ export function LeadForm() {
                     style={{ position: "absolute", inset: "0", borderRadius: "50%", background: "#2E9E63" }}
                   ></span>
                 </span>
-                We reply on WhatsApp within 15 minutes
+                <span className="reply-long">We reply on WhatsApp within 15 minutes ({REPLY_HOURS})</span>
+                <span className="reply-short">Reply in 15 min · {REPLY_HOURS_SHORT}</span>
               </span>
               <h2
                 style={{
@@ -145,6 +146,26 @@ export function LeadForm() {
                 Get your free quote
               </h2>
             </div>
+            {pkg !== "Not selected" && (
+              <p
+                style={{
+                  alignSelf: "flex-start",
+                  margin: "0",
+                  padding: "6px 12px",
+                  borderRadius: "999px",
+                  background: "#FBF4E6",
+                  border: "1px solid #E8DCC6",
+                  fontSize: "13px",
+                  fontWeight: "600",
+                  color: "#6B4A14",
+                }}
+              >
+                Package: {pkg} ✓{" "}
+                <a href="#packages" style={{ color: "#1F6B45", fontWeight: 700 }}>
+                  (change)
+                </a>
+              </p>
+            )}
             <div
               style={{
                 display: "grid",
@@ -463,7 +484,7 @@ export function LeadForm() {
               Chat on WhatsApp now
             </a>
             <span style={{ fontSize: "12px", color: "#5E5346" }}>
-              Opens a chat with +91 79902 44083 · Mon–Sat, 9 AM–6 PM
+              Opens a chat with +91 79902 44083 · {REPLY_HOURS}
             </span>
             <ol
               style={{
@@ -517,7 +538,7 @@ export function LeadForm() {
                 >
                   2
                 </span>
-                Quote &amp; design ideas on WhatsApp within 15 min
+                Quote &amp; design ideas on WhatsApp within 15 min ({REPLY_HOURS})
               </li>
               <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <span
