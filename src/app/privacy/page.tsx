@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
 import { Article } from "@/components/PageIntro";
 import { Shell } from "@/components/Shell";
+import { pageMeta } from "@/lib/seo";
 import { PHONE_DISPLAY, SITE_NAME, WA_DEFAULT } from "@/lib/site";
 
 const TITLE = `Privacy Policy | ${SITE_NAME}`;
 const DESCRIPTION = "What SparkBeta Tech collects when you request a quote, why we collect it, how long we keep it and how to ask us to delete it.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/privacy" },
-  openGraph: { type: "website", locale: "en_IN", siteName: SITE_NAME, title: TITLE, description: DESCRIPTION, url: "/privacy" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
-};
+export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/privacy" });
 
 const h2 = { margin: "30px 0 8px", fontFamily: "var(--font-cormorant)", fontSize: 28, fontWeight: 600 } as const;
 const p = { margin: "0 0 12px", fontSize: 16, lineHeight: 1.7, color: "#2B2118" } as const;

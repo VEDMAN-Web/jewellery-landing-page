@@ -33,7 +33,7 @@ export async function renderOgImage(): Promise<ImageResponse> {
         </div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 20, marginTop: 40, fontSize: 52, color: "#6B4A14" }}>
           <span style={{ fontSize: 30, letterSpacing: 4, textTransform: "uppercase" }}>Starting at</span>
-          <span>Rs. 4,999</span>
+          <span>₹4,999</span>
         </div>
       </div>
     ),

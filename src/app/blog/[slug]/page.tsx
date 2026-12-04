@@ -6,6 +6,7 @@ import { Article } from "@/components/PageIntro";
 import { Shell } from "@/components/Shell";
 import { blogPosts, findPost } from "@/content/posts";
 import { breadcrumbLd } from "@/lib/jsonld";
+import { pageMeta } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 interface Props {
@@ -21,22 +22,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = findPost((await params).slug);
   if (!post) return {};
-  const url = `/blog/${post.slug}`;
-  return {
+  return pageMeta({
     title: post.seoTitle,
     description: post.description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      locale: "en_IN",
-      siteName: SITE_NAME,
-      title: post.seoTitle,
-      description: post.description,
-      url,
-      publishedTime: post.date,
-    },
-    twitter: { card: "summary_large_image", title: post.seoTitle, description: post.description },
-  };
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.date,
+  });
 }
 
 const h2 = { margin: "36px 0 10px", fontFamily: "var(--font-cormorant)", fontSize: 32, fontWeight: 600, lineHeight: 1.12 } as const;
