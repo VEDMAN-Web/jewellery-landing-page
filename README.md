@@ -34,44 +34,30 @@ Copy `.env.example` and fill in real values on the server. Never commit real val
 | `NEXT_PUBLIC_SITE_URL` | Public site URL, used for canonical links, sitemap, robots and OG tags. Set it before deploying. |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID (digits only). Leave empty to disable the Pixel. |
 | `ADMIN_USER`, `ADMIN_PASSWORD` | Basic Auth for `/admin/leads` and `/admin/leads.csv`. If either is missing the admin routes answer `503` (closed). |
+| `PORT` | Port the server listens on (3010). |
 
 `NEXT_PUBLIC_*` values are baked in at build time, so set them before `npm run build`.
 
-## Deploy: DigitalOcean App Platform
+## Deploy: existing Droplet (PM2 + Nginx)
 
-1. Create an App from this GitHub repo and branch.
-2. Build command: `npm run build`. Run command: `npm start`. HTTP port: `8080` (set env `PORT=8080`).
-3. Add the environment variables above (mark `MONGODB_URI` and `ADMIN_PASSWORD` as encrypted). Add `NEXT_PUBLIC_*` as build-time variables.
-4. Add the app's outbound IP / trusted source to your MongoDB Atlas network access list.
+The app runs on port 3010 behind Nginx. Needs Node 20+, PM2 and Nginx on the server. Low-memory friendly: standalone output, PM2 restarts above 300 MB, build capped at 768 MB.
 
-## Deploy: Droplet with PM2 and Nginx
+First time:
 
 ```bash
-# Ubuntu, Node 20+ installed
-git clone <repo-url> app && cd app
-cp .env.example .env.production   # fill in values
-npm ci
-npm run build
-npm install -g pm2
-PORT=3000 pm2 start npm --name jewellery -- start
-pm2 save && pm2 startup
+git clone <repo-url> /var/www/jewellery-landing && cd /var/www/jewellery-landing
+git checkout <branch>
+cp .env.example .env.production   # then edit: MONGODB_URI, ADMIN_USER, ADMIN_PASSWORD, NEXT_PUBLIC_SITE_URL
+chmod 600 .env.production
+bash deploy/deploy.sh
+sudo cp deploy/nginx-jewellery.conf /etc/nginx/sites-available/jewellery
+# edit server_name, symlink into sites-enabled, then:
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Nginx server block (then add HTTPS with certbot):
+Later releases: `bash deploy/deploy.sh` (git pull, `npm ci`, build, copy `public/` and `.next/static/` into `.next/standalone/`, `pm2 reload`, `pm2 save`).
 
-```nginx
-server {
-  server_name your-domain.com;
-  location / {
-    proxy_pass http://127.0.0.1:3000;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-  }
-}
-```
-
-Keep the `X-Forwarded-For` header: the lead rate limiter reads the client IP from it.
+**Where the secrets live:** only in `.env.production` in the repo folder on the server (git-ignored, mode 600). `ecosystem.config.cjs` reads that file and passes the values to the process, and `deploy.sh` loads it for the build so `NEXT_PUBLIC_*` values are baked in. Never commit real values.
 
 ## Notes
 

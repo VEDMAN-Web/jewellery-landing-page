@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { findPost } from "@/content/posts";
 import { posts } from "@/lib/site-data";
 
 export function BlogTeaser() {
@@ -161,7 +162,7 @@ export function BlogTeaser() {
                     {b.d}
                   </p>
                   <span style={{ fontSize: "13px", fontWeight: "700", color: "#6B4A14" }}>
-                    {b.time} · Read →
+                    {findPost(b.href.split("/").pop() ?? "")?.readTime ?? b.time} · Read →
                   </span>
                 </div>
               </Link>

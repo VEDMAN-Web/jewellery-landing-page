@@ -57,7 +57,7 @@ First-load JS (gzip): home 151.6 KB. An empty Next 16 page is 136.6 KB on its ow
 - curl against `npm start`: valid lead returns 503 without MongoDB (as specified); invalid input returns 400; honeypot is accepted silently without storing; 6th request from one IP returns 429; `/admin/leads` and `/admin/leads.csv` return 401 without credentials, 200 with them (admin creds were throwaway, in process env only), with `X-Robots-Tag: noindex`.
 - Playwright (local Chrome): form submit states, WhatsApp fallback on error, carousel, floating CTA, no console errors on desktop and mobile.
 - SEO checks: robots and sitemap correct, JSON-LD parses on every page, exactly one `h1` per page, every `img` has alt text, og:image and twitter:image on all pages.
-- Lighthouse mobile (home, simulated throttling): Accessibility 100, Best Practices 100, SEO 100, Performance 86-87, CLS 0. Observed LCP about 0.8-1.2 s; simulated LCP about 3.8 s; TBT 140-340 ms.
+- Lighthouse mobile (home): Accessibility 100, Best Practices 100, SEO 100, CLS 0. Performance was 86-87 at first build; see Review 1 for the current score.
 - Not tested: a real MongoDB insert (no database available here).
 
 ## Screenshots
@@ -69,8 +69,8 @@ Taken with reduced motion on, because the scroll-driven reveal animations leave 
 
 ## Deviations and open questions
 
-1. **Performance below target:** Lighthouse mobile performance is 86-87, not 90+. The LCP element is the hero heading; the gap comes from simulated throttling. Already tried: `content-visibility` on below-fold sections, variable fonts, font preload. Want me to drop the hero entrance animation, or accept this?
-2. **First-load JS 151.6 KB vs 120 KB budget:** the Next.js 16 / React 19 baseline is 136.6 KB gzip on an empty page, so the budget cannot be met without leaving Next. Please confirm the budget should be relaxed.
+1. ~~Performance below target~~ resolved in Review 1 (93-99).
+2. First-load JS is 151.6 KB gzip; the planner accepted a 160 KB budget in Review 1.
 3. **Styling:** the design is ported 1:1 as inline style objects plus `globals.css` (container queries and scroll-driven animations kept from the design), not CSS Modules. No Tailwind or UI libraries.
 4. **`proxy.ts` instead of `middleware.ts`:** Next 16 renamed it; the old name is deprecated.
 5. **Fonts:** loaded as variable fonts through `next/font`. Cormorant italic 600 is not loaded because the design never uses it.
@@ -84,6 +84,17 @@ Taken with reduced motion on, because the scroll-driven reveal animations leave 
 13. **No security headers or CSP** were added; recommended before launch.
 14. Unit tests were added although not requested.
 
-## REVIEW.md corrections
+## Review 1 (planner review of ca49dc4)
 
-`REVIEW.md` on `plan/landing-page` currently says "No review yet", so there is nothing to apply. I will check again after this push.
+Merged the latest `plan/landing-page` (Droplet hosting plan) into this branch first.
+
+- [x] 1. Droplet deploy files: added `ecosystem.config.cjs` (PM2 `jewellery-landing`, `.next/standalone/server.js`, `PORT=3010`, `NODE_ENV=production`, `max_memory_restart: "300M"`), `deploy/deploy.sh` and `deploy/nginx-jewellery.conf` (proxy to 127.0.0.1:3010, gzip, 1-year cache on `/_next/static`, placeholder `server_name`). Secrets live only in `.env.production` in the repo folder on the server; `ecosystem.config.cjs` reads it into the process and `deploy.sh` loads it for the build. I added `.env.production` to `.gitignore`. Checked: `bash -n` passes on the script and the PM2 file loads. Not run on a server (nothing deployed).
+- [x] 2. README: App Platform section removed; Droplet section rewritten around those files and port 3010.
+- [x] 3. `.env.example`: Pixel ID `1014845306738194`, `PORT=3010`, `MONGODB_URI=` empty.
+- [x] 4. Performance: entrance animation removed from the hero h1, price line, sub-text, gold badge and bullet list; kept on the lead form card and elsewhere. **Lighthouse mobile performance: 98, 97, 99, 93 over four runs** (was 86-87). Last run: LCP 0.9 s, TBT 310 ms, CLS 0; Accessibility, Best Practices and SEO were 100 on the earlier run.
+- [x] 5. JS budget: first-load JS on `/` is 151.6 KB gzip (modern browsers; the 38.7 KB noModule polyfill file is not loaded by them), unchanged and within the new 160 KB budget.
+- [x] 6. Read times computed from word count (200 words/min, rounded up) in one function, `readTimeLabel`, and used on the blog index cards, the post pages and the home blog teaser.
+- [x] 7. Blog post date 2026-12-04: kept.
+- [x] 8. BIS/HUID post: left as written; no mandatory dates added.
+
+Checks after the changes: 10/10 unit tests, `tsc` clean, `npm run build` succeeds.

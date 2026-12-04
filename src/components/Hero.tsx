@@ -32,7 +32,6 @@ export function Hero() {
             }}
           >
             <span
-              className="a-up"
               style={{
                 alignSelf: "flex-start",
                 padding: "7px 14px",
@@ -49,7 +48,6 @@ export function Hero() {
               For jewellers, diamond traders &amp; bridal showrooms
             </span>
             <h1
-              className="a-up d1"
               style={{
                 margin: "0",
                 fontFamily: "var(--font-cormorant)",
@@ -62,7 +60,6 @@ export function Hero() {
               Premium jewellery websites &amp; Apps
             </h1>
             <p
-              className="a-up d1"
               style={{ margin: "0", display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "10px" }}
             >
               <span
@@ -92,7 +89,6 @@ export function Hero() {
               </span>
             </p>
             <p
-              className="a-up d2"
               style={{
                 margin: "0",
                 fontSize: "17px",
@@ -105,7 +101,6 @@ export function Hero() {
               built in, and your website live in 7 days.
             </p>
             <span
-              className="a-up d2"
               style={{
                 alignSelf: "flex-start",
                 display: "inline-flex",
@@ -135,7 +130,6 @@ export function Hero() {
               Costs less than half a gram of gold
             </span>
             <ul
-              className="a-up d3"
               style={{
                 margin: "0",
                 padding: "0",

@@ -286,11 +286,24 @@ export interface BlogPost extends PostBody {
   teaser: string;
 }
 
+const WORDS_PER_MINUTE = 200;
+
+const countWords = (text: string): number => text.trim().split(/\s+/).filter(Boolean).length;
+
+/** Read-time label from the visible article text (intro, headings, paragraphs, bullets). */
+export function readTimeLabel(body: PostBody): string {
+  const words = [
+    ...body.intro,
+    ...body.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.bullets ?? [])]),
+  ].reduce((sum, t) => sum + countWords(t), 0);
+  return `${Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))} min read`;
+}
+
 export const blogPosts: BlogPost[] = posts.map((p) => {
   const slug = p.href.split("/").pop() ?? "";
   const body = bodies[slug];
   if (!body) throw new Error(`Missing blog content for ${slug}`);
-  return { ...body, slug, title: p.t, description: body.metaDescription, category: p.cat, readTime: p.time, teaser: p.d };
+  return { ...body, slug, title: p.t, description: body.metaDescription, category: p.cat, readTime: readTimeLabel(body), teaser: p.d };
 });
 
 export const findPost = (slug: string): BlogPost | undefined => blogPosts.find((p) => p.slug === slug);
