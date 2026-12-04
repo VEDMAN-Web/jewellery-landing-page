@@ -44,3 +44,12 @@ Can be done together with Review 2. Keep mobile + desktop perfect.
 - [ ] 5. Smaller text area, bigger preview: keep the two tags (e.g. "LIVE WEBSITE" / "DESIGN STYLE" and "FITS …") and the name; shorten the description to ONE short line (`white-space: nowrap; overflow: hidden; text-overflow: ellipsis`); reduce the text padding to about 14px 18px 16px and the name to about 24px. The screenshot keeps its full width and natural aspect ratio (1520:730), so it gets visually bigger once the URL bar and buttons are gone.
 - [ ] 6. Autoplay: move one card to the right every **3 seconds**, smooth slide, infinite loop (keep the existing seamless clone logic). Pause while the pointer hovers the carousel or during a touch, then **resume automatically 5 seconds after the last interaction** (do not stop permanently). Pause when the tab is hidden (`document.visibilityState`). Respect `prefers-reduced-motion` (no autoplay then). Arrows, dots and swipe stay as they are.
 - [ ] 7. Run tests + build, add a "Review 3" section to REPORT.md, push `build/landing-page`. Do not deploy.
+
+## Review 4: inconsistent price numbers (owner report)
+
+Problem: Cormorant Garamond uses old-style figures by default, so digits sit at different heights ("4,999" dips below the line, "11,999" looks like "II,999", "20,999" is uneven). It shows on every number set in the display font.
+
+- [ ] 1. Make all numbers in the display font use lining (same-height) figures: add `font-variant-numeric: lining-nums proportional-nums;` (and `font-feature-settings: "lnum" 1;` as a fallback) wherever `var(--font-display)` is used. Simplest: one global rule for the display-font class/selector, not per element.
+- [ ] 2. Covers at least: hero "₹4,999", the 3 package prices, "Why us" stats (54, 7 days, 6 months, 100%), the 01–04 step numbers and the 01–03 problem numbers, blog/OG image numbers if any.
+- [ ] 3. Verify in a real browser at 1440 and 390 that the digits of ₹4,999 / ₹11,999 / ₹20,999 now sit on one baseline at equal height. If the loaded Cormorant subset does NOT honour `lnum` (digits still uneven), switch ONLY the price numbers to Montserrat 700 (keep the size and gold colour) and say so in the report.
+- [ ] 4. Tests + build, "Review 4" section in REPORT.md with before/after screenshot paths, push `build/landing-page`. Do not deploy.
