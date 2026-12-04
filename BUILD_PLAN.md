@@ -65,10 +65,15 @@ Admin view `GET /admin/leads`: server-rendered table of latest 200 leads (date, 
 9. Add `site.webmanifest` + favicon (simple gold diamond SVG icon from the header).
 
 ## 6. Deploy readiness (do not deploy)
+Hosting = the owner's EXISTING DigitalOcean Droplet (Ubuntu 24.04, 1 vCPU, 1 GB RAM, ~73% RAM and ~85% disk already used, other apps already running). No new DigitalOcean products. Database = MongoDB Atlas (already created; URI comes from env var only).
 - `npm run build` must pass with zero errors and zero TypeScript errors.
-- `next.config` `output: "standalone"`.
-- `.env.example`: `MONGODB_URI`, `MONGODB_DB=sparkbeta_leads`, `NEXT_PUBLIC_SITE_URL=https://example.com`, `NEXT_PUBLIC_META_PIXEL_ID=`, `ADMIN_USER=`, `ADMIN_PASSWORD=`.
-- `README.md`: 1) local run, 2) env vars, 3) DigitalOcean App Platform deploy (build `npm run build`, run `npm start`, port 8080 via `PORT`), 4) alternative: Droplet with Node 20+, PM2 and Nginx.
+- `next.config`: `output: "standalone"` (small memory footprint on the server).
+- App listens on `process.env.PORT`, default 3010 (avoid clashing with existing apps).
+- `ecosystem.config.cjs` for PM2: name `jewellery-landing`, script `.next/standalone/server.js`, env `PORT=3010`, `NODE_ENV=production`, `max_memory_restart: "300M"`.
+- `deploy/deploy.sh`: git pull, `npm ci`, `NODE_OPTIONS=--max-old-space-size=768 npm run build`, copy `public/` and `.next/static/` into `.next/standalone/`, then `pm2 reload jewellery-landing || pm2 start ecosystem.config.cjs`.
+- `deploy/nginx-jewellery.conf`: example server block proxying to 127.0.0.1:3010 (server_name placeholder), gzip on, long cache headers for `/_next/static`. Do not assume anything about the existing nginx setup.
+- `.env.example`: `MONGODB_URI=`, `MONGODB_DB=sparkbeta_leads`, `NEXT_PUBLIC_SITE_URL=https://example.com`, `NEXT_PUBLIC_META_PIXEL_ID=1014845306738194`, `ADMIN_USER=`, `ADMIN_PASSWORD=`, `PORT=3010`.
+- `README.md`: local run, env vars, and the Droplet deploy steps above.
 - Commit per plan section on `build/landing-page` and push that branch after each section. Keep `design/` and `BUILD_PLAN.md` untouched.
 
 ## 7. Verify before reporting (goal-driven)
