@@ -2,7 +2,7 @@ import { fetchLatestLeads } from "@/lib/leads-store";
 
 export const dynamic = "force-dynamic";
 
-const COLUMNS = ["createdAt", "fullname", "phone", "business", "package", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+const COLUMNS = ["createdAt", "fullname", "phone", "business", "email", "package", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
 /** Quotes a CSV cell and neutralises spreadsheet formulas (=, +, -, @ at the start). */
 const csvCell = (value: string): string => {
@@ -23,6 +23,7 @@ export async function GET() {
       l.fullname,
       l.phone,
       l.business,
+      l.email ?? "",
       l.package,
       l.utm?.source ?? "",
       l.utm?.medium ?? "",

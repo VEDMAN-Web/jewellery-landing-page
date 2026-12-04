@@ -1,13 +1,14 @@
 // Self-contained on purpose (no imports) so it can be unit-tested with `node --test`.
 
-export const PACKAGE_NAMES = ["Starter", "Business", "Premium Store", "Not sure"] as const;
+export const PACKAGE_NAMES = ["Starter", "Business", "Premium Store", "Not selected", "Not sure"] as const;
 export type PackageName = (typeof PACKAGE_NAMES)[number];
 
-/** Package price in INR, used as the Meta `Lead` event value. "Not sure" has no price. */
+/** Package price in INR, used as the Meta `Lead` event value. "Not selected" / "Not sure" have no price. */
 export const PACKAGE_PRICES: Record<PackageName, number> = {
   Starter: 4999,
   Business: 11999,
   "Premium Store": 20999,
+  "Not selected": 0,
   "Not sure": 0,
 };
 
@@ -23,6 +24,7 @@ export interface LeadInput {
   fullname: string;
   phone: string;
   business: string;
+  email: string;
   package: PackageName;
   utm: Utm;
   fbclid: string;
@@ -30,9 +32,12 @@ export interface LeadInput {
   fbc: string;
 }
 
-export type LeadErrors = Partial<Record<"fullname" | "phone" | "business" | "package", string>>;
+export type LeadErrors = Partial<Record<"fullname" | "phone" | "business" | "email" | "package", string>>;
 
 const TRACKING_MAX = 200;
+const BUSINESS_MAX = 120;
+const EMAIL_MAX = 120;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Returns "+91XXXXXXXXXX" for a valid Indian mobile number, otherwise null. */
 export function normalisePhone(raw: string): string | null {
@@ -62,7 +67,10 @@ export function validateLead(
   if (!phone) errors.phone = "Please enter a valid 10-digit Indian mobile number.";
 
   const business = typeof b.business === "string" ? b.business.trim() : "";
-  if (business.length < 2 || business.length > 120) errors.business = "Please enter your business name (2 to 120 characters).";
+  if (business.length > BUSINESS_MAX) errors.business = "Business name can be at most 120 characters.";
+
+  const email = typeof b.email === "string" ? b.email.trim().toLowerCase() : "";
+  if (email && (email.length > EMAIL_MAX || !EMAIL_PATTERN.test(email))) errors.email = "Please enter a valid email address.";
 
   if (!isPackage(b.package)) errors.package = "Please choose a package.";
 
@@ -75,6 +83,7 @@ export function validateLead(
       fullname,
       phone,
       business,
+      email,
       package: b.package,
       utm: {
         source: text(utm.source),

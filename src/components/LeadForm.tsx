@@ -9,8 +9,7 @@ import { SELECT_PACKAGE_EVENT, WA_DEFAULT, waLink } from "@/lib/site";
 
 export function LeadForm() {
   const [stage, setStage] = useState<"form" | "sending" | "sent">("form");
-  const [pkg, setPkg] = useState<PackageName>("Business");
-  const [filled, setFilled] = useState(1);
+  const [pkg, setPkg] = useState<PackageName>("Not selected");
   const [lead, setLead] = useState({ name: "", business: "" });
   const [error, setError] = useState<string | null>(null);
 
@@ -20,16 +19,15 @@ export function LeadForm() {
     return () => window.removeEventListener(SELECT_PACKAGE_EVENT, onSelect);
   }, []);
 
-  const progressLabel = filled === 4 ? "All set! Tap the button" : filled + " of 4 done";
-  const progressPct = filled * 25 + "%";
   const firstName = lead.name.trim().split(" ")[0] || "there";
+  const hasPackage = pkg !== "Not selected";
   const waLead = waLink(
     "Hi SparkBeta, I am " +
       (lead.name || "interested") +
       (lead.business ? " from " + lead.business : "") +
-      ". I just requested a quote for the " +
-      pkg +
-      " package. Please share the details.",
+      ". I just requested a quote for a jewellery website" +
+      (hasPackage ? " (" + pkg + " package)" : "") +
+      ". Please share the details.",
   );
   const sparks = [
     ["0px", "-56px", "#D9B56A"],
@@ -41,12 +39,6 @@ export function LeadForm() {
     ["-56px", "0px", "#E8C97E"],
     ["-40px", "-40px", "#B88A3A"],
   ].map((a) => ({ x: a[0], y: a[1], c: a[2] }));
-
-  const onInput = (e: FormEvent<HTMLFormElement>) => {
-    const f = e.currentTarget;
-    const v = (k: string) => ((f.elements.namedItem(k) as HTMLInputElement | null)?.value.trim() ? 1 : 0);
-    setFilled(1 + v("fullname") + v("phone") + v("business"));
-  };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -66,6 +58,7 @@ export function LeadForm() {
           fullname: name,
           phone: get("phone"),
           business,
+          email: get("email"),
           package: pkg,
           company_website: get("company_website"),
           ...collectTracking(),
@@ -115,7 +108,6 @@ export function LeadForm() {
         {stage !== "sent" && (
           <form
             onSubmit={onSubmit}
-            onInput={onInput}
             style={{ display: "flex", flexDirection: "column", gap: "12px" }}
           >
             <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -152,33 +144,6 @@ export function LeadForm() {
               >
                 Get your free quote
               </h2>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  fontSize: "12px",
-                  fontWeight: "600",
-                  color: "#5E5346",
-                }}
-              >
-                <span>{progressLabel}</span>
-                <span>{progressPct}</span>
-              </div>
-              <div
-                style={{ height: "6px", borderRadius: "999px", background: "#EFE6D6", overflow: "hidden" }}
-              >
-                <div
-                  className="bar"
-                  style={{
-                    height: "100%",
-                    width: progressPct,
-                    borderRadius: "999px",
-                    background: "linear-gradient(90deg, #94692A, #D9B56A)",
-                  }}
-                />
-              </div>
             </div>
             <div
               style={{
@@ -256,9 +221,8 @@ export function LeadForm() {
                 fontWeight: "600",
               }}
             >
-              Jewellery business name *
+              Jewellery business name
               <input
-                required
                 name="business"
                 autoComplete="organization"
                 style={{
@@ -283,29 +247,24 @@ export function LeadForm() {
                 fontWeight: "600",
               }}
             >
-              Package *
-              <select
-                required
-                name="package"
-                value={pkg}
-                onChange={(e) => setPkg(e.target.value as PackageName)}
+              Email
+              <input
+                name="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
                 style={{
                   minHeight: "48px",
-                  padding: "0 10px",
+                  padding: "0 14px",
                   borderRadius: "12px",
                   border: "1px solid #D9CBB0",
                   background: "#FFFFFF",
                   font: "inherit",
                   fontWeight: "400",
-                  fontSize: "15px",
+                  fontSize: "16px",
                   color: "#2B2118",
                 }}
-              >
-                <option value="Starter">Starter – ₹4,999</option>
-                <option value="Business">Business – ₹11,999 (with admin panel)</option>
-                <option value="Premium Store">Premium Store – ₹20,999</option>
-                <option value="Not sure">Not sure – help me choose</option>
-              </select>
+              />
             </label>
             <div
               aria-hidden="true"
@@ -372,9 +331,6 @@ export function LeadForm() {
                 <>Get my free quote →</>
               )}
             </button>
-            <p style={{ margin: "0", textAlign: "center", fontSize: "12px", color: "#5E5346" }}>
-              No payment now · Your number is never shared
-            </p>
           </form>
         )}
         {stage === "sent" && (
@@ -451,8 +407,14 @@ export function LeadForm() {
               Thank you, {firstName}!
             </h2>
             <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#4A4036" }}>
-              Your request for the <b>{pkg}</b> package is in. Tap below to get your quote on WhatsApp right
-              now.
+              {hasPackage ? (
+                <>
+                  Your request for the <b>{pkg}</b> package is in.
+                </>
+              ) : (
+                <>Your request is in.</>
+              )}{" "}
+              Tap below to get your quote on WhatsApp right now.
             </p>
             <a
               className="btn"

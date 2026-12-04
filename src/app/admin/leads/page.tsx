@@ -37,7 +37,7 @@ export default async function AdminLeadsPage() {
           <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
             <thead>
               <tr>
-                {["Date", "Name", "Phone", "Business", "Package", "utm_campaign"].map((h) => (
+                {["Date", "Name", "Phone", "Business", "Email", "Package", "utm_campaign"].map((h) => (
                   <th key={h} style={{ ...cell, background: "#F3ECDF" }}>{h}</th>
                 ))}
               </tr>
@@ -53,6 +53,7 @@ export default async function AdminLeadsPage() {
                     </a>
                   </td>
                   <td style={cell}>{l.business}</td>
+                  <td style={cell}>{l.email}</td>
                   <td style={cell}>{l.package}</td>
                   <td style={cell}>{l.utm?.campaign}</td>
                 </tr>

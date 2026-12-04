@@ -98,3 +98,21 @@ Merged the latest `plan/landing-page` (Droplet hosting plan) into this branch fi
 - [x] 8. BIS/HUID post: left as written; no mandatory dates added.
 
 Checks after the changes: 10/10 unit tests, `tsc` clean, `npm run build` succeeds.
+
+## Review 2 (lead form changes)
+
+Merged the latest `plan/landing-page` first.
+
+- [x] 1. Progress bar removed (label, percentage, bar) together with the `onInput` counting logic.
+- [x] 2. "Package" select removed; Email field added in its place (`type="email"`, `autoComplete="email"`, `inputMode="email"`, label "Email", 48px height).
+- [x] 3. Required fields are only Your name and WhatsApp number. Email and Jewellery business name have no `required` and no asterisk (checked in the browser: required = fullname, phone).
+- [x] 4. "No payment now · Your number is never shared" line removed.
+- [x] 5. Package choice kept without the select: clicking a pricing button stores it in the form's client state (not shown); the lead is sent with `package: "Not selected"` when none was clicked.
+- [x] 6. `POST /api/leads`: `business` optional (max 120), `email` optional (valid format, max 120, stored lower-cased), `"Not selected"` added to the allowed packages, `email` stored in Mongo. The old `"Not sure"` value is still accepted so nothing that sends it breaks. Unit tests updated: 15 pass (was 10).
+- [x] 7. Admin table and `/admin/leads.csv` have an Email column (older leads without one show blank).
+- [x] 8. Success text and WhatsApp message leave out the package when "Not selected" ("Your request is in." / "...I just requested a quote for a jewellery website."); with a package they still name it.
+- [x] 9. Lead pixel `value` is the chosen package price, or 0 for "Not selected".
+- [x] 10. How-it-works step 1 title is now "Share your details".
+- [x] 11. Tests: 15/15. `tsc` clean. `npm run build` succeeds. Browser check on desktop (1440) and mobile (390): no select, email field present, no progress bar or payment line, no horizontal overflow, no console errors, payloads correct with and without a package click. Screenshots: `qa/review2-form-desktop.png`, `qa/review2-form-mobile.png`.
+
+Not tested: a real MongoDB insert of the new `email` field (the browser test mocked the API response). Not deployed.

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { normalisePhone, validateLead } from "./leads.ts";
+import { PACKAGE_PRICES, normalisePhone, validateLead } from "./leads.ts";
 import { createRateLimiter } from "./ratelimit.ts";
 
 const valid = { fullname: "Asha Shah", phone: "98765 43210", business: "Shah Jewels", package: "Business" };
@@ -35,9 +35,38 @@ describe("validateLead", () => {
     }
   });
   it("reports a field error for each invalid field", () => {
-    const r = validateLead({ fullname: "A", phone: "123", business: "", package: "Gold" });
+    const r = validateLead({ fullname: "A", phone: "123", business: "b".repeat(121), email: "nope", package: "Gold" });
     assert.equal(r.ok, false);
-    if (!r.ok) assert.deepEqual(Object.keys(r.errors).sort(), ["business", "fullname", "package", "phone"]);
+    if (!r.ok) assert.deepEqual(Object.keys(r.errors).sort(), ["business", "email", "fullname", "package", "phone"]);
+  });
+  it("accepts a lead with only name and phone (business and email optional)", () => {
+    const r = validateLead({ fullname: "Asha Shah", phone: "9876543210", package: "Not selected" });
+    assert.equal(r.ok, true);
+    if (r.ok) {
+      assert.equal(r.data.business, "");
+      assert.equal(r.data.email, "");
+      assert.equal(r.data.package, "Not selected");
+    }
+  });
+  it("lower-cases and trims a valid email", () => {
+    const r = validateLead({ ...valid, email: "  Asha@Shah-Jewels.IN " });
+    assert.equal(r.ok, true);
+    if (r.ok) assert.equal(r.data.email, "asha@shah-jewels.in");
+  });
+  it("rejects malformed or over-long emails", () => {
+    for (const email of ["asha", "asha@", "@shah.in", "a b@shah.in", `${"a".repeat(116)}@x.in`]) {
+      const r = validateLead({ ...valid, email });
+      assert.equal(r.ok, false, email);
+      if (!r.ok) assert.ok(r.errors.email, email);
+    }
+  });
+  it("still requires name and phone", () => {
+    const r = validateLead({ package: "Not selected" });
+    assert.equal(r.ok, false);
+    if (!r.ok) assert.deepEqual(Object.keys(r.errors).sort(), ["fullname", "phone"]);
+  });
+  it("prices 'Not selected' at 0", () => {
+    assert.equal(PACKAGE_PRICES["Not selected"], 0);
   });
   it("rejects non-object bodies", () => {
     assert.equal(validateLead(null).ok, false);
@@ -46,6 +75,7 @@ describe("validateLead", () => {
   it("enforces the upper length limits", () => {
     assert.equal(validateLead({ ...valid, fullname: "a".repeat(81) }).ok, false);
     assert.equal(validateLead({ ...valid, business: "b".repeat(121) }).ok, false);
+    assert.equal(validateLead({ ...valid, business: "b".repeat(120) }).ok, true);
   });
   it("trims and truncates tracking values", () => {
     const r = validateLead({ ...valid, utm: { campaign: ` ${"x".repeat(500)}` }, fbclid: 42 });

@@ -104,7 +104,7 @@ export const freebies = [
 ];
 
 export const steps = [
-  { n: "01", t: "Share 4 details", d: "Fill the form. We WhatsApp you within 15 minutes with your quote." },
+  { n: "01", t: "Share your details", d: "Fill the form. We WhatsApp you within 15 minutes with your quote." },
   { n: "02", t: "Free design call", d: "We understand your brand, collection and customers. No charge." },
   {
     n: "03",
