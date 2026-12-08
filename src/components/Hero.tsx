@@ -187,7 +187,7 @@ export function Hero() {
                 >
                   <path d="M20 6 9 17l-5-5"></path>
                 </svg>
-                Free support up to 6 months
+                1 month free support on every package
               </li>
               <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <svg

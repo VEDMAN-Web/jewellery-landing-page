@@ -129,7 +129,7 @@ export const steps = [
 export const stats = [
   { v: "54", l: "designers, developers & marketers" },
   { v: "7 days", l: "fastest delivery (Starter)" },
-  { v: "6 months", l: "longest free support" },
+  { v: "1 month", l: "free support on every package" },
   { v: "100%", l: "ownership of your website" },
 ];
 
@@ -152,7 +152,7 @@ export const faqs = [
   },
   {
     q: "What does free support cover?",
-    a: "Text and photo changes, fixing any issues, and help on WhatsApp for 1, 3 or 6 months depending on your package. After that, low-cost monthly plans are available.",
+    a: "Text and photo changes, fixing any issues, and help on WhatsApp for 1 month after launch, on every package. After that, low-cost monthly plans are available.",
   },
   {
     q: "Will I own the website?",
@@ -271,7 +271,7 @@ export const plans: Plan[] = [
     forWho: "For showrooms with a big collection to show.",
     price: "₹11,999",
     perDay: "About ₹33 a day for the first year",
-    support: "3 months",
+    support: "1 month",
     days: "12 days",
     cta: "Choose Business →",
     featured: true,
@@ -298,7 +298,7 @@ export const plans: Plan[] = [
     forWho: "For brands ready to sell online across India.",
     price: "₹20,999",
     perDay: "About ₹58 a day for the first year",
-    support: "6 months",
+    support: "1 month",
     days: "20 days",
     cta: "Choose Premium",
     items: [

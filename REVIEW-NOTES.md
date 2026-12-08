@@ -10,3 +10,7 @@
 8. Reviews section: done (empty, hidden until real reviews are added to `src/content/reviews.ts`).
 9. Favicon: done (`/favicon.ico` returns 200).
 10. Checks and report: done; not verified on a real phone (safe-area) and Meta Pixel events not re-tested (code untouched).
+
+# Review 6 notes
+
+1. Free support is 1 month on every package: done (plans, hero, stats, FAQ).

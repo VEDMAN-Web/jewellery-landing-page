@@ -186,3 +186,12 @@ Needs the owner's attention:
 - On first load at 390 the bar is hidden, because the quote form is already on screen at the top; it appears once you scroll past the form.
 - The chip sits directly under the form heading rather than above the reply-time badge.
 - Not verified: safe-area padding on a real notched phone, and Meta Pixel events (the code is untouched, but I did not re-test them). Not deployed.
+
+## Review 6 (free support: 1 month on every package)
+
+- [x] 1. Plans: Business and Premium Store support changed to "1 month" (Starter already was).
+- [x] 2. Hero bullet: "1 month free support on every package".
+- [x] 3. Stats: "1 month" / "free support on every package".
+- [x] 4. FAQ "What does free support cover?" updated to the wording given; the FAQ JSON-LD uses the same data.
+- [x] 5. Grep of `src`, `public` and `README.md` for "3 months", "6 months", "up to 6" and "1, 3 or 6": nothing left. The rendered page and its JSON-LD were checked too.
+- [x] 6. Tests 15/15, `tsc` clean, `npm run build` succeeds. Checked at 390 and 1440: all three package cards show "1 month", no console errors, no horizontal overflow. Screenshots: `qa/review6-desktop-packages.png`, `qa/review6-mobile-packages.png`, `qa/review6-mobile-hero.png`. No tracking, honeypot or API changes. Not deployed.
