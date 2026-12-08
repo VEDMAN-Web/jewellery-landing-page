@@ -93,3 +93,12 @@ Same rules as Review 5 (no tracking / honeypot / api changes, check 390 and 1440
 - [ ] 4. `site-data.ts` FAQ "What does free support cover?": "Text and photo changes, fixing any issues, and help on WhatsApp for 1 month after launch, on every package. After that, low-cost monthly plans are available." (FAQ JSON-LD uses the same data.)
 - [ ] 5. Grep the whole repo (src, blog posts, JSON-LD, OG image, REPORT copy not needed) for "3 months", "6 months", "up to 6" in a support sense and fix any left. Nothing else changes.
 - [ ] 6. Tests + `tsc` + build, screenshots `qa/review6-{desktop,mobile}-packages.png` and `qa/review6-mobile-hero.png`, a short "Review 6" section in REPORT.md and a line in REVIEW-NOTES.md, push `build/landing-page`. Do not deploy.
+
+**Review 6: checked by the planner and deployed (f32bd6f).**
+
+## Review 7: Starter plan product limit (owner request)
+
+Same rules as Review 5 (no tracking / honeypot / api changes, push only `build/landing-page`, do not deploy).
+
+- [ ] 1. `src/lib/site-data.ts` ~257, Starter plan feature: "Up to 25 products with photos" → "Up to 10 products with photos". Grep confirms this is the only mention; change nothing else.
+- [ ] 2. Tests + `tsc` + build, screenshot `qa/review7-mobile-packages.png` (390) and `qa/review7-desktop-packages.png` (1440), one line in REVIEW-NOTES.md and REPORT.md, push `build/landing-page`. Do not deploy.
