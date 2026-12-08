@@ -14,3 +14,7 @@
 # Review 6 notes
 
 1. Free support is 1 month on every package: done (plans, hero, stats, FAQ).
+
+# Review 7 notes
+
+1. Starter plan product limit 25 to 10: done.

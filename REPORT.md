@@ -195,3 +195,8 @@ Needs the owner's attention:
 - [x] 4. FAQ "What does free support cover?" updated to the wording given; the FAQ JSON-LD uses the same data.
 - [x] 5. Grep of `src`, `public` and `README.md` for "3 months", "6 months", "up to 6" and "1, 3 or 6": nothing left. The rendered page and its JSON-LD were checked too.
 - [x] 6. Tests 15/15, `tsc` clean, `npm run build` succeeds. Checked at 390 and 1440: all three package cards show "1 month", no console errors, no horizontal overflow. Screenshots: `qa/review6-desktop-packages.png`, `qa/review6-mobile-packages.png`, `qa/review6-mobile-hero.png`. No tracking, honeypot or API changes. Not deployed.
+
+## Review 7 (Starter product limit)
+
+- [x] 1. Starter feature is now "Up to 10 products with photos". Grep of `src`, `public` and `README.md` showed this was the only mention; nothing else changed.
+- [x] 2. Tests 15/15, `tsc` clean, `npm run build` succeeds. Checked at 390 and 1440: new text shown, no console errors. Screenshots: `qa/review7-mobile-packages.png`, `qa/review7-desktop-packages.png`. Not deployed.

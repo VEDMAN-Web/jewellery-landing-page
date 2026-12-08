@@ -254,7 +254,7 @@ export const plans: Plan[] = [
     cta: "Choose Starter",
     items: [
       ok("5 pages: Home, About, Collection, Contact, FAQ"),
-      ok("Up to 25 products with photos"),
+      ok("Up to 10 products with photos"),
       ok("Premium design, perfect on mobile"),
       ok("WhatsApp, call & enquiry form"),
       ok("BIS hallmark & HUID info section"),
