@@ -80,3 +80,16 @@ Rules for this review:
 - [ ] 8. **Reviews section (no fake content).** Create `src/content/reviews.ts` exporting a typed, EMPTY array (fields: name, business, city, text, optional site URL). Create `src/components/Reviews.tsx` titled "What jewellers say", matching the site's style, that returns `null` when the array is empty. Place it in `page.tsx` right after `<WhyUs />` ("A real team in Surat"). No sample, placeholder or test reviews anywhere (code, comments, tests or screenshots). No Review/AggregateRating schema. To check the layout, temporarily fill it locally, screenshot, then empty it again before committing (say so in the report).
 - [ ] 9. **Favicon.** `/favicon.ico` returns 404. Generate `src/app/favicon.ico` (16, 32, 48 px) from the existing diamond icon `src/app/icon.svg`, with a one-off command (don't add a dependency to package.json). Confirm `/favicon.ico` returns 200 on the production build.
 - [ ] 10. **Checks, then report.** No console errors at 390 and 1440. Screenshots (in `qa/`, prefix `review5-`) of the hero, packages and the mobile bottom bar (bar visible, and hidden while the form is on screen), plus the form chip. The form still submits: test validation only (empty and invalid fields show errors), do NOT send a real lead. Tests + `tsc` + `npm run build` pass. Add a "Review 5" section to REPORT.md, AND create `REVIEW-NOTES.md` at the repo root with one line per item: done / skipped / needs owner's decision. Push `build/landing-page`. Do not deploy.
+
+**Review 5: checked by the planner and deployed (50cb941).**
+
+## Review 6: free support is 1 month on every package (owner request)
+
+Same rules as Review 5 (no tracking / honeypot / api changes, check 390 and 1440, no attribution comments, push only `build/landing-page`, do not deploy).
+
+- [ ] 1. `src/lib/site-data.ts` plans: Business `support` "3 months" → "1 month", Premium Store `support` "6 months" → "1 month" (Starter stays "1 month").
+- [ ] 2. `src/components/Hero.tsx` ~190: "Free support up to 6 months" → "1 month free support on every package".
+- [ ] 3. `site-data.ts` stats: replace `{ v: "6 months", l: "longest free support" }` with `{ v: "1 month", l: "free support on every package" }`.
+- [ ] 4. `site-data.ts` FAQ "What does free support cover?": "Text and photo changes, fixing any issues, and help on WhatsApp for 1 month after launch, on every package. After that, low-cost monthly plans are available." (FAQ JSON-LD uses the same data.)
+- [ ] 5. Grep the whole repo (src, blog posts, JSON-LD, OG image, REPORT copy not needed) for "3 months", "6 months", "up to 6" in a support sense and fix any left. Nothing else changes.
+- [ ] 6. Tests + `tsc` + build, screenshots `qa/review6-{desktop,mobile}-packages.png` and `qa/review6-mobile-hero.png`, a short "Review 6" section in REPORT.md and a line in REVIEW-NOTES.md, push `build/landing-page`. Do not deploy.
