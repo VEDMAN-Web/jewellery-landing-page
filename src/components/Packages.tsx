@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { plans, freebies } from "@/lib/site-data";
 import { DOMAIN_HOSTING_RANGE, WA_APP_QUOTE } from "@/lib/site";
 import { PackageButton } from "./PackageButton";
+import { CustomPackage } from "./CustomPackage";
 
 export function Packages() {
   return (
@@ -254,6 +255,8 @@ export function Packages() {
               </div>
             ))}
           </div>
+
+          <CustomPackage />
 
           <div
             className="reveal"

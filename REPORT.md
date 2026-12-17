@@ -200,3 +200,10 @@ Needs the owner's attention:
 
 - [x] 1. Starter feature is now "Up to 10 products with photos". Grep of `src`, `public` and `README.md` showed this was the only mention; nothing else changed.
 - [x] 2. Tests 15/15, `tsc` clean, `npm run build` succeeds. Checked at 390 and 1440: new text shown, no console errors. Screenshots: `qa/review7-mobile-packages.png`, `qa/review7-desktop-packages.png`. Not deployed.
+
+## Review 8: Dhiva + Package 4 (built by the planner)
+
+- Dhiva added as the first live card in "Our work" (`site-data.ts`, `public/portfolio/site-dhiva.webp`), temporary URL in `DHIVA_URL`. `url` is not shown on the page. Carousel loops with 6 cards.
+- Package 4 "Custom Jewellery Software" card under the 3 plans (`CustomPackage.tsx`, data in `customPackage`). "Talk to our team" is a plain wa.me link, so the existing Contact listener fires. No tracking, form, honeypot or API changes.
+- New FAQ: "Can you also build software for my factory and billing?" (JSON-LD uses the same data).
+- Checks: tests 15/15, tsc and build pass, no console errors, no sideways scroll at 390 and 1440. Screenshots: `qa/review8-*.png`.

@@ -1,4 +1,4 @@
-import { DOMAIN_HOSTING_RANGE, REPLY_HOURS } from "./site";
+import { DOMAIN_HOSTING_RANGE, REPLY_HOURS, waLink } from "./site";
 
 // Copy and data ported 1:1 from design/Main.dc.html.
 
@@ -6,9 +6,21 @@ import { DOMAIN_HOSTING_RANGE, REPLY_HOURS } from "./site";
 export const SHOW_AMIEE = true;
 const REYU_URL = "https://reyujewels.com";
 const AMIEE_URL = "https://amieejewels.com";
+/** Temporary address of the Dhiva store; swap when Dhiva's own domain is live. */
+const DHIVA_URL = "https://dhiva.143-244-141-17.sslip.io";
 const FALLBACK_URL = SHOW_AMIEE ? AMIEE_URL : REYU_URL;
 
 const rawSlides = [
+  {
+    name: "Dhiva",
+    live: true,
+    href: DHIVA_URL,
+    url: "dhiva.143-244-141-17.sslip.io",
+    img: "/portfolio/site-dhiva.webp",
+    alt: "Dhiva imitation jewellery online store",
+    fits: "Premium Store",
+    desc: "Imitation jewellery store, live now.",
+  },
   {
     name: "Reyu Jewels",
     live: true,
@@ -166,6 +178,10 @@ export const faqs = [
     q: "Can I upgrade later?",
     a: "Yes. Start with Starter and move to Business or Premium Store anytime. You only pay the difference.",
   },
+  {
+    q: "Can you also build software for my factory and billing?",
+    a: "Yes. Package 4 is custom jewellery software, from manufacturing and karigar work to stock, billing and online sales. We build it in phases after a free call. Message us on WhatsApp for a quote.",
+  },
 ];
 
 export const posts = [
@@ -313,3 +329,53 @@ export const plans: Plan[] = [
     ],
   },
 ];
+
+export interface CustomModule {
+  icon: "factory" | "stock" | "billing" | "online" | "owner" | "how";
+  t: string;
+  items: string[];
+}
+
+/** Package 4: custom software, contact-only (no price). */
+export const customPackage = {
+  label: "Package 4 · Custom",
+  name: "Custom Jewellery Software",
+  line: "From your factory to online sales, all in one system.",
+  bestFor: "manufacturers, wholesalers and showrooms with many branches.",
+  price: "Custom quote",
+  priceNote: "Price after a free call with our team",
+  cta: "Talk to our team",
+  ctaHref: waLink("Hi SparkBeta, I want to know about Package 4: Custom Jewellery Software."),
+  modules: [
+    {
+      icon: "factory",
+      t: "Factory",
+      items: ["Order and job card for every piece", "Gold given to and taken back from karigars", "Loss at every stage, tracked"],
+    },
+    {
+      icon: "stock",
+      t: "Stock",
+      items: ["Tag, barcode or RFID on each piece", "Weight, purity and HUID records", "Stock of all branches in one place"],
+    },
+    {
+      icon: "billing",
+      t: "Shop billing",
+      items: ["Bill with today's gold rate and GST", "Old gold exchange and repairs", "Gold saving schemes with reminders"],
+    },
+    {
+      icon: "online",
+      t: "Online sales",
+      items: ["Website and app linked to your stock", "Dealer app for B2B orders", "WhatsApp and online orders"],
+    },
+    {
+      icon: "owner",
+      t: "Owner app",
+      items: ["Sales, stock and profit on your phone", "Staff logins with limited access", "Daily report on WhatsApp"],
+    },
+    {
+      icon: "how",
+      t: "How we work",
+      items: ["Free call to understand your business", "Built in phases: start small, add more", "Your software, 100% yours"],
+    },
+  ] as CustomModule[],
+};

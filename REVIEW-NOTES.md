@@ -18,3 +18,5 @@
 # Review 7 notes
 
 1. Starter plan product limit 25 to 10: done.
+
+Review 8: done (Dhiva card, Package 4 card, FAQ item). Built by the planner.
