@@ -105,6 +105,8 @@ Same rules as Review 5 (no tracking / honeypot / api changes, push only `build/l
 
 ## Review 8: Dhiva live store in the portfolio + Package 4 (custom software) (owner request)
 
+**CODING CHAT: SKIP REVIEW 8. The owner asked the planner to build this one directly on `build/landing-page`. Do not start it, and pull before any new work.**
+
 Same rules as Review 5 (plan first in REPORT.md, check **390 and 1440** in a real browser, no tracking / honeypot / `/api/leads` changes, no attribution comments, push only `build/landing-page`, do not deploy). Review 7 is still waiting to go live, so keep it in this build.
 
 **A. Dhiva in the "Our work" carousel**
