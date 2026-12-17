@@ -102,3 +102,35 @@ Same rules as Review 5 (no tracking / honeypot / api changes, push only `build/l
 
 - [ ] 1. `src/lib/site-data.ts` ~257, Starter plan feature: "Up to 25 products with photos" → "Up to 10 products with photos". Grep confirms this is the only mention; change nothing else.
 - [ ] 2. Tests + `tsc` + build, screenshot `qa/review7-mobile-packages.png` (390) and `qa/review7-desktop-packages.png` (1440), one line in REVIEW-NOTES.md and REPORT.md, push `build/landing-page`. Do not deploy.
+
+## Review 8: Dhiva live store in the portfolio + Package 4 (custom software) (owner request)
+
+Same rules as Review 5 (plan first in REPORT.md, check **390 and 1440** in a real browser, no tracking / honeypot / `/api/leads` changes, no attribution comments, push only `build/landing-page`, do not deploy). Review 7 is still waiting to go live, so keep it in this build.
+
+**A. Dhiva in the "Our work" carousel**
+- [ ] 1. Copy `design/assets/site-dhiva.webp` (on this plan branch, 1520x730, same size as the other portfolio images) to `public/portfolio/site-dhiva.webp`.
+- [ ] 2. `src/lib/site-data.ts`: add `const DHIVA_URL = "https://dhiva.143-244-141-17.sslip.io";` next to `REYU_URL`, with a one-line comment: temporary address, swap when Dhiva's own domain is live. Add a new **first** entry to `rawSlides`:
+  `name: "Dhiva"`, `live: true`, `href: DHIVA_URL`, `url: "dhiva.143-244-141-17.sslip.io"`, `img: "/portfolio/site-dhiva.webp"`, `alt: "Dhiva imitation jewellery online store"`, `fits: "Premium Store"`, `desc: "Imitation jewellery store, live now."`
+  Do not change or reorder the other slides. Check the carousel still loops correctly with 6 cards (and with `SHOW_AMIEE = false`, 5 cards), and that the Dhiva card opens the site in a new tab like the other live cards. If `url` is shown anywhere on the page or in JSON-LD/sitemap, say where in the report.
+
+**B. Package 4: Custom Jewellery Software (contact-only, no price)**
+- [ ] 3. In `Packages.tsx`, directly **below the 3 plan cards** (above the "Free with every package" box), add one full-width card in the same style family (white/cream, gold border `#B88A3A`, no new colours, no gradients). Data goes in `site-data.ts` as `customPackage`, not hard-coded in JSX. Content, word for word:
+  - Small label: `Package 4 · Custom`
+  - Title (display font): `Custom Jewellery Software`
+  - Line: `From your factory to online sales, all in one system.`
+  - `Best for` manufacturers, wholesalers and showrooms with many branches.
+  - Right side box: `Custom quote` (display font, gold), under it `Price after a free call with our team`, and a button `Talk to our team` = a normal `https://wa.me/` link via `waLink(...)` with the message `Hi SparkBeta, I want to know about Package 4: Custom Jewellery Software.` (so the existing global Contact listener fires; do not add any new tracking).
+  - 6 module boxes (icon + title + 3 bullets), 3 columns on desktop, 2 on tablet, 1 on mobile:
+    - Factory: Order and job card for every piece / Gold given to and taken back from karigars / Loss at every stage, tracked
+    - Stock: Tag, barcode or RFID on each piece / Weight, purity and HUID records / Stock of all branches in one place
+    - Shop billing: Bill with today's gold rate and GST / Old gold exchange and repairs / Gold saving schemes with reminders
+    - Online sales: Website and app linked to your stock / Dealer app for B2B orders / WhatsApp and online orders
+    - Owner app: Sales, stock and profit on your phone / Staff logins with limited access / Daily report on WhatsApp
+    - How we work (light gold background): Free call to understand your business / Built in phases: start small, add more / Your software, 100% yours
+  - Use the existing icon set/style already in the project; if none fits, simple inline SVG line icons (Lucide style).
+  - At 390px: the price box goes **above** the modules, the button is full width and at least 48px tall, nothing overflows sideways.
+- [ ] 4. `site-data.ts` FAQ: add one new item at the end: Q `Can you also build software for my factory and billing?` A `Yes. Package 4 is custom jewellery software, from manufacturing and karigar work to stock, billing and online sales. We build it in phases after a free call. Message us on WhatsApp for a quote.` (FAQ JSON-LD uses the same data.)
+- [ ] 5. Nothing else changes: the 3 plans, prices, hero, form and the package dropdown in the form stay as they are.
+
+**C. Checks**
+- [ ] 6. Tests + `tsc` + `npm run build` pass, no console errors at 390 and 1440. Screenshots in `qa/`: `review8-desktop-work.png`, `review8-mobile-work.png` (Dhiva card visible), `review8-desktop-package4.png`, `review8-mobile-package4.png`, `review8-mobile-faq.png`. "Review 8" section in REPORT.md, one line per item in REVIEW-NOTES.md, push `build/landing-page`. Do not deploy.
