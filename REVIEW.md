@@ -136,3 +136,5 @@ Same rules as Review 5 (plan first in REPORT.md, check **390 and 1440** in a rea
 
 **C. Checks**
 - [ ] 6. Tests + `tsc` + `npm run build` pass, no console errors at 390 and 1440. Screenshots in `qa/`: `review8-desktop-work.png`, `review8-mobile-work.png` (Dhiva card visible), `review8-desktop-package4.png`, `review8-mobile-package4.png`, `review8-mobile-faq.png`. "Review 8" section in REPORT.md, one line per item in REVIEW-NOTES.md, push `build/landing-page`. Do not deploy.
+
+**Review 8: built by the planner (6fb4036) on build/landing-page. Not deployed yet.**
